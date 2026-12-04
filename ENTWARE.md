@@ -4,7 +4,7 @@
 
 The `veil-core_<version>_<arch>.ipk` package installs the Veil client on routers running Entware (such as Keenetic KN-1010/1011, Giga, Ultra, or any device using `opkg`). It installs into `/opt`, does not touch desktop UI state, and requires only Entware root (no custom firmware admin needed).
 
-The package consists of a single Go binary and an init rc script. It runs the same protocol engine as Windows and Android (Noise IKpsk2 handshake, datagram data plane, adaptive Reed-Solomon FEC, multipath), so the same `veil://` link works across all devices: a router takes one address slot in the user's multi-device block without evicting phones or PCs.
+The package ships `/opt/bin/veil-core`, `/opt/bin/veil` (an interactive setup & rules helper), `/opt/etc/init.d/S99veil`, and default router configuration + rulesets (`/opt/etc/veil/veil.conf` and `/opt/etc/veil/rules.txt`, preserved on `opkg` upgrades via `conffiles`). It runs the same protocol engine as Windows and Android (Noise IKpsk2 handshake, datagram data plane, adaptive Reed-Solomon FEC, multipath, AmneziaWG-inspired DPI stealth), so the same `veil://` link works across all devices: a router takes one address slot in the user's multi-device block without evicting phones or PCs.
 
 ## Prerequisites
 
@@ -18,14 +18,36 @@ opkg install ca-bundle
 opkg install /tmp/veil-core_0.1.0-alpha.14_mipselsf-k3.4.ipk
 ```
 
-`mipselsf-k3.4` targets MT7621 devices (Keenetic Giga, Ultra, KN-1011). Build packages for other architectures via:
+`mipselsf-k3.4` targets MT7621 devices (Keenetic Giga, Ultra KN-1810, Viva, Hero, Hopper); `aarch64-3.10` targets ARM64 models (Peak, Ultra KN-1811, Titan, Challenger SE); `armv7sf-k3.2` targets ARMv7 models (Skipper, Duo, Hero 4G+). All three architectures are built automatically by `tool\package-alpha.ps1`. Build a single package manually via:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tool\package-entware.ps1 `
   -Version 0.1.0-alpha.14 -Arch aarch64-3.10 -Goarch arm64
 ```
 
-(`-Arch` selects the Entware feed, `-Goarch`/`-Gomips` select Go targets: `mipselsf-k3.4` -> `mipsle`/`softfloat`, `aarch64-3.10` -> `arm64`, `armv7sf-k3.2` -> `arm`/`7`. The script verifies the ELF `e_machine` header before packing.)
+(`-Arch` selects the Entware feed, `-Goarch`/`-Gomips`/`-Goarm` select Go targets: `mipselsf-k3.4` -> `mipsle`/`softfloat`, `aarch64-3.10` -> `arm64`, `armv7sf-k3.2` -> `arm`/`7`. The script verifies the ELF `e_machine` header before packing.)
+
+## Quick interactive setup (`veil setup`)
+
+After `opkg install`, run the router wizard:
+
+```sh
+veil setup
+```
+
+`veil setup` saves your `veil://` link to `/opt/etc/veil/link.txt` (`chmod 600`), lets you choose `proxy` vs `tun` mode, `rule` vs `global` routing, DPI stealth (`light` / `balanced` / `maximum`), optional `wss`-only lock, fetches `geoip.dat` & `geosite.dat` into `/opt/var/cache/veil/geodata`, and starts the tunnel.
+
+Other helper subcommands:
+
+```sh
+veil status                             # service, rulesets, stealth & geodata cache status
+veil rules add proxy .example.com       # append rule to /opt/etc/veil/rules.txt
+veil set STEALTH=maximum                # update /opt/etc/veil/veil.conf option
+veil geodata update                     # refresh geoip.dat & geosite.dat
+veil doctor                             # test transports from the router
+veil logs -f                            # follow /opt/var/log/veil.log
+veil restart                            # apply configuration/rule changes
+```
 
 ## Link configuration
 
@@ -43,17 +65,28 @@ Alternatively set `LINK='veil://…'` in `/opt/etc/veil/veil.conf` (using `link.
 Set `MODE` in `/opt/etc/veil/veil.conf`:
 
 - **`proxy` (default)** — starts a SOCKS5 + HTTP CONNECT listener (`LISTEN=0.0.0.0:1080`). Touches zero kernel routes; if the tunnel goes down, LAN and normal WAN routing continue untouched. Works on every firmware because it requires neither `/dev/net/tun` nor routing privileges.
-- **`tun`** — opens `/dev/net/tun` and handles IPv4 packets routed into it. On Linux the client does **not** install system routes (automatic routing/kill-switch are Windows-only), so configure policy routing manually as shown below.
+- **`tun`** — opens `/dev/net/tun` and handles IPv4 packets routed into it. Leave `TUN_SUBNETS=''` to manage policy routing manually (below), or set `TUN_SUBNETS='192.168.1.0/24'` so `S99veil` manages table `100` policy routes (with RFC1918 LAN `throw` entries) on `start`/`stop`.
 
 Service control:
 
 ```sh
-/opt/etc/init.d/S99veil start
-/opt/etc/init.d/S99veil status
-/opt/etc/init.d/S99veil stop
+veil start   # or /opt/etc/init.d/S99veil start
+veil status
+veil stop
 ```
 
-Set `ENABLED=no` in `veil.conf` to disable auto-start on boot without uninstalling. Logs go to `/opt/var/log/veil.log`; PID lives at `/opt/var/run/veil.pid`.
+Set `ENABLED=no` in `veil.conf` to disable auto-start on boot without uninstalling. Logs go to `/opt/var/log/veil.log`; PID lives at `/opt/var/run/veil.pid`; GeoData/state caches live under `/opt/var/cache/veil/`.
+
+## Rulesets, GeoIP/GeoSite & DPI Stealth
+
+Out of the box `/opt/etc/veil/veil.conf` enables split routing (`ROUTING=rule`):
+
+- `BYPASS_GEOIP='ru,by'` and `BYPASS_GEOSITE='ru'` — direct domestic bypass using auto-fetched `geoip.dat` / `geosite.dat` (if blocked before tunnel startup, download defers until connected).
+- `PROXY_GEOSITE='youtube,discord,openai,instagram,meta,twitter'` — pinned through Veil even if domestic CDN IPs overlap.
+- `BLOCK_GEOSITE='category-ads-all'` — router-wide ad/tracker domain blocking (clear to `''` to disable).
+- `RULES_FILE=/opt/etc/veil/rules.txt` — pre-configured LAN/Keenetic bypass (`192.168.0.0/16`, `my.keenetic.net`) plus custom `proxy` / `direct` / `block` domain or CIDR rules.
+- `STEALTH=balanced` — matches desktop/Android DPI presets (`light`, `balanced`, `maximum`, or `link` to follow link defaults).
+- `ROUTING=global` — switches the router to tunnel all traffic through Veil (still respecting `BLOCK_GEOSITE` / `BLOCK_LIST`).
 
 ## `proxy` mode: pointing clients at the router
 

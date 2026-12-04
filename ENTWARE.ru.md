@@ -5,11 +5,7 @@ Entware: Keenetic (KN-1010/1011, Giga, Ultra), а также любая друг
 opkg. Ставится в `/opt`, данных `%APPDATA%`/`ui.json` не касается, работает без
 администратора со стороны прошивки — только root внутри Entware.
 
-Пакет — это один бинарь и rc-скрипт. Ядро протокола то же, что на Windows и
-Android (Noise-хендшейк, датаграммный data plane, адаптивный FEC, мультипат),
-поэтому ссылка `veil://` подходит та же, что у остальных устройств: одно
-устройство на роутере — это ещё один слот в блоке адресов пользователя, чужие
-сессии он не вытесняет.
+Пакет устанавливает `/opt/bin/veil-core`, помощник настройки `/opt/bin/veil` (`veil setup`, `veil rules`, `veil geodata`), rc-скрипт `/opt/etc/init.d/S99veil`, а также готовые `/opt/etc/veil/veil.conf` и `/opt/etc/veil/rules.txt` (сохраняются при обновлении через `conffiles`). Ядро протокола то же, что на Windows и Android (Noise IKpsk2, датаграммный data plane, адаптивный FEC, мультипат, анти-ИИ DPI маскировка), поэтому ссылка `veil://` подходит та же, что у остальных устройств: роутер занимает один слот в блоке адресов пользователя и не вытесняет телефон или ПК.
 
 ## Что нужно
 
@@ -28,18 +24,39 @@ opkg install ca-bundle
 opkg install /tmp/veil-core_0.1.0-alpha.8_mipselsf-k3.4.ipk
 ```
 
-`mipselsf-k3.4` — архитектура MT7621 (Keenetic Giga, Ultra, KN-1011). Для другой
-модели имя пакета другое, а собрать своё можно так:
+`mipselsf-k3.4` — архитектура MT7621 (Keenetic Giga, Ultra KN-1810, Viva, Hero, Hopper); `aarch64-3.10` — ARM64-модели (Peak, Ultra KN-1811, Titan, Challenger SE); `armv7sf-k3.2` — ARMv7-модели (Skipper, Duo, Hero 4G+). Все три архива собираются автоматически вместе с клиентскими релизами через `tool\package-alpha.ps1`. Сборка одной архитектуры вручную:
 
-```sh
+```powershell
 powershell -ExecutionPolicy Bypass -File tool\package-entware.ps1 `
-  -Version 0.1.0-alpha.8 -Arch aarch64-3.10 -Goarch arm64
+  -Version 0.1.0-alpha.14 -Arch aarch64-3.10 -Goarch arm64
 ```
 
-(`-Arch` — это фид Entware, в который целится пакет, `-Goarch`/`-Gomips` — цели
+(`-Arch` — это фид Entware, в который целится пакет, `-Goarch`/`-Gomips`/`-Goarm` — цели
 Go. Соответствие: `mipselsf-k3.4` → `mipsle`/`softfloat`, `aarch64-3.10` →
 `arm64`, `armv7sf-k3.2` → `arm`/`7`. Скрипт проверяет, что в собранном бинаре
 лежит `e_machine` выбранной архитектуры, иначе пакет не собирается.)
+
+## Быстрая настройка (`veil setup`)
+
+Сразу после `opkg install` запустите интерактивный мастер настройки:
+
+```sh
+veil setup
+```
+
+Мастер сохранит ссылку `veil://` в `/opt/etc/veil/link.txt` (`chmod 600`), предложит выбрать режим (`proxy` / `tun`), маршрутизацию (`rule` с рулсетами / `global`), пресет DPI-маскировки (`light` / `balanced` / `maximum`), при необходимости залочит транспорт `wss`, загрузит `geoip.dat` + `geosite.dat` в `/opt/var/cache/veil/geodata` и сразу запустит туннель.
+
+Повседневные команды:
+
+```sh
+veil status                             # статус туннеля, рулсетов, стелс-режима и geodata
+veil rules add proxy .example.com       # добавить правило в /opt/etc/veil/rules.txt
+veil set STEALTH=maximum                # поменять параметр в /opt/etc/veil/veil.conf
+veil geodata update                     # обновить geoip.dat и geosite.dat
+veil doctor                             # проверить транспорты из сети роутера
+veil logs -f                            # смотреть /opt/var/log/veil.log
+veil restart                            # применить изменения
+```
 
 ## Ссылка
 
@@ -65,20 +82,41 @@ chmod 600 /opt/etc/veil/link.txt
   туннель — локальная сеть и интернет живут как обычно, просто без Veil. Это
   единственный режим, который гарантированно работает на любой прошивке, потому
   что не требует ни модуля ядра, ни прав на маршруты.
-- **tun** — клиент открывает `/dev/net/tun` и берёт трафик, который ему отдадут
-  маршруты. Маршруты клиент на Linux **не ставит** (в ядре они реализованы
-  только под Windows), поэтому захват настраивается вручную — см. ниже.
+- **tun** — клиент открывает `/dev/net/tun`. Если оставить `TUN_SUBNETS=''`,
+  маршрутизация остаётся ручной (см. ниже); если указать подсети LAN
+  (например `TUN_SUBNETS='192.168.1.0/24'`), `S99veil` сам поднимет policy routing
+  в таблице `100` (с `throw` для локальных диапазонов RFC1918) на `start` и
+  уберёт правила на `stop`.
 
-Оба режима включаются одинаково:
+Управление сервисом:
 
 ```sh
-/opt/etc/init.d/S99veil start
-/opt/etc/init.d/S99veil status
-/opt/etc/init.d/S99veil stop
+veil start   # или /opt/etc/init.d/S99veil start
+veil status
+veil stop
 ```
 
 Скрипт запускается при загрузке (`S99`), `ENABLED=no` отключает автозапуск, не
-удаляя пакет. Лог — `/opt/var/log/veil.log`, pid — `/opt/var/run/veil.pid`.
+удаляя пакет. Лог — `/opt/var/log/veil.log`, pid — `/opt/var/run/veil.pid`,
+кэш `geodata` и состояния — `/opt/var/cache/veil/`.
+
+## Рулсеты, GeoIP/GeoSite и стелс-режимы
+
+Из коробки в `/opt/etc/veil/veil.conf` включён сплит-режим `ROUTING=rule`:
+
+- `BYPASS_GEOIP='ru,by'` и `BYPASS_GEOSITE='ru'` — прямой обход для РФ/РБ через
+  автоматически скачиваемые `geoip.dat` / `geosite.dat` (если прямой доступ к
+  репозиторию заблокирован, ядро докачает базы сразу после подъёма туннеля).
+- `PROXY_GEOSITE='youtube,discord,openai,instagram,meta,twitter'` — принудительный
+  туннель для ключевых сервисов поверх странового обхода.
+- `BLOCK_GEOSITE='category-ads-all'` — блокировка рекламы и трекеров на уровне роутера
+  (очистите в `''`, чтобы отключить).
+- `RULES_FILE=/opt/etc/veil/rules.txt` — готовые исключения для локалки и интерфейса
+  роутера (`192.168.0.0/16`, `my.keenetic.net`) и пользовательские правила `proxy`/`direct`/`block`.
+- `STEALTH=balanced` — пресет маскировки от ТСПУ (`light`, `balanced`, `maximum` или `link`
+  чтобы брать настройки из самой ссылки `veil://`).
+- `ROUTING=global` — весь трафик идёт через туннель (блокировки `BLOCK_GEOSITE`/`BLOCK_LIST`
+  продолжают работать).
 
 ## proxy: как пустить клиентов
 
