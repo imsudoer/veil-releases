@@ -22,6 +22,12 @@ Tester guide for Android 8.0+ (`arm64` / `x86_64`).
 
 One `veil://…` link supports up to 8 simultaneous devices (`alpha.6+`). On desktop, open **Servers -> `⋮` -> Show QR**, then scan via **Servers -> Add server -> Scan a QR code** on Android.
 
+## Auto-Updates, Routing & DPI Stealth
+
+- **Auto-updates**: Veil checks `imsudoer/veil-releases` automatically (configured under **Settings -> Updates**), verifies SHA-256 checksums against `SHA256SUMS`, and launches Android's system package installer (`Install unknown apps` prompted on first self-update).
+- **Routing & Rules**: use the `Rules` tab or `Home` switch for **Rule | Global** mode, ad blocking, and per-service block rules.
+- **Anti-DPI Stealth Level (`Settings -> Protocol`)**: pick **Light**, **Balanced**, or **Maximum** presets (`obfs=stealth`, randomized `auto`/`junk` preambles, cover shaping, and multipath spread control).
+
 ## Controls & Background Behavior
 
 - **Ongoing notification** ("Veil is on") displays live status, speed/transport/uptime toggles (**Settings -> Notification**), and a **Stop** action.
