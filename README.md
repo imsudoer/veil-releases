@@ -11,6 +11,7 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 | --- | --- | --- | --- |
 | Windows | `0.1.0-alpha.14` | [WINDOWS.md](WINDOWS.md) | [RU](WINDOWS.ru.md) |
 | Android | `0.1.0-alpha.14` (code `17`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
+| Keenetic / Entware | `0.1.0-alpha.14` | [ENTWARE.md](ENTWARE.md) | [RU](ENTWARE.ru.md) |
 | Server | `0.1.0-alpha.13` | — | — |
 
 ## Release Assets (`v0.1.0-alpha.14`)
@@ -20,6 +21,9 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 | [`veil-0.1.0-alpha.14-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-0.1.0-alpha.14-android.apk) | 110.7 MB |
 | [`veil-0.1.0-alpha.14-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-0.1.0-alpha.14-setup.exe) | 23.9 MB |
 | [`veil-0.1.0-alpha.14-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-0.1.0-alpha.14-win64.zip) | 23.4 MB |
+| [`veil-core_0.1.0-alpha.14_aarch64-3.10.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-core_0.1.0-alpha.14_aarch64-3.10.ipk) | 5.1 MB |
+| [`veil-core_0.1.0-alpha.14_armv7sf-k3.2.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-core_0.1.0-alpha.14_armv7sf-k3.2.ipk) | 5.4 MB |
+| [`veil-core_0.1.0-alpha.14_mipselsf-k3.4.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-core_0.1.0-alpha.14_mipselsf-k3.4.ipk) | 5.2 MB |
 | [`veil-server-0.1.0-alpha.13-linux-amd64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-server-0.1.0-alpha.13-linux-amd64) | 19.3 MB |
 | [`veil-server-0.1.0-alpha.13-win64.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-server-0.1.0-alpha.13-win64.exe) | 19.6 MB |
 
@@ -29,6 +33,9 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 456ac79c39ac58efa28b52e9ee20971d25d68337903481470f353d4d4e78ca32  veil-0.1.0-alpha.14-android.apk
 e75a2be72520c3573a359675f91502df86d48e1c08b3d7968b8f5b21a0a1202d  veil-0.1.0-alpha.14-setup.exe
 67a655d7829b11cd1358b7550e5bda921b9dc2c1b86fe842ac87c9169b0db79e  veil-0.1.0-alpha.14-win64.zip
+1b942a30326eacfa8e696f550356d068b25a0b2b1e9d12cbd3ed65c12f7f603b  veil-core_0.1.0-alpha.14_aarch64-3.10.ipk
+9b241a9d2ce605ec5c946d42a96e8ec0b15cee466291a9056170377cfe3f61d8  veil-core_0.1.0-alpha.14_armv7sf-k3.2.ipk
+470e38f8b5929a76e4b20e919e076faeca3df5e91be24e60e8c2b2fdd66cf1f2  veil-core_0.1.0-alpha.14_mipselsf-k3.4.ipk
 1966b6426c6f5927cc3500d02c08aa9ba644c5b5cf695d7ef9f7dc487cfc8cbe  veil-server-0.1.0-alpha.13-linux-amd64
 6607b78dd0eeba1f72233c8520d0bdd560b8873891bf1c5c0441cacbc16d5389  veil-server-0.1.0-alpha.13-win64.exe
 ```
