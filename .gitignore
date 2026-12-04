@@ -1,0 +1,6 @@
+# Release installers/binaries belong in GitHub Release assets, not git history.
+*.exe
+*.zip
+*.apk
+*.tar.gz
+superseded/
