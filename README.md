@@ -10,7 +10,7 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 | Platform | Version | Guide | Translation |
 | --- | --- | --- | --- |
 | Windows | `0.1.0-alpha.14` | [WINDOWS.md](WINDOWS.md) | [RU](WINDOWS.ru.md) |
-| Android | `0.1.0-alpha.14` (code `16`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
+| Android | `0.1.0-alpha.14` (code `17`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
 | Server | `0.1.0-alpha.13` | — | — |
 
 ## Release Assets (`v0.1.0-alpha.14`)
@@ -26,9 +26,9 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 ## SHA256SUMS
 
 ```text
-d0abe9e50634d16a3b29b96c9ed761008d44cf0d16bbab2eb7077a43ca793082  veil-0.1.0-alpha.14-android.apk
-1655b7bfd040ae018e95074858038696bdae5b4cbae992de8852ebd7113db8ad  veil-0.1.0-alpha.14-setup.exe
-d140094ec7b825b285f38260dd342ab5c864b06371e0c645779b684627e0e5f0  veil-0.1.0-alpha.14-win64.zip
+456ac79c39ac58efa28b52e9ee20971d25d68337903481470f353d4d4e78ca32  veil-0.1.0-alpha.14-android.apk
+e75a2be72520c3573a359675f91502df86d48e1c08b3d7968b8f5b21a0a1202d  veil-0.1.0-alpha.14-setup.exe
+67a655d7829b11cd1358b7550e5bda921b9dc2c1b86fe842ac87c9169b0db79e  veil-0.1.0-alpha.14-win64.zip
 1966b6426c6f5927cc3500d02c08aa9ba644c5b5cf695d7ef9f7dc487cfc8cbe  veil-server-0.1.0-alpha.13-linux-amd64
 6607b78dd0eeba1f72233c8520d0bdd560b8873891bf1c5c0441cacbc16d5389  veil-server-0.1.0-alpha.13-win64.exe
 ```
@@ -38,6 +38,7 @@ d140094ec7b825b285f38260dd342ab5c864b06371e0c645779b684627e0e5f0  veil-0.1.0-alp
 Faster uploads, adaptive routing fallback, automatic GeoIP/GeoSite rules, and the reworked `Rules` & protocol settings experience (Windows & Android).
 
 - **Upload throughput**: eliminated cross-class stream/UDP mixing via `SameClassSpread` and 5-tuple flow pinning in `SendIP`; raised netstack rings (`channel.New(4096)` and 4 MiB send window); relaxed client upload FEC gating (`ExplicitFEC`); added per-path queue drop counters (`dropped`) to status and path views.
+- **Standby `wss` stability & RTT tracking**: cleared stale `rttNS` / `lossPm` on path reconnect (`runPath`), clamped single delayed TCP-RTO `TypePathAck` outliers to `max(3 * rtt, 500 ms)` in the EMA, and raised `standbyPathDownAfter` to `14 s` (keeping `8 s` active) to prevent false `path down` flaps.
 - **Automatic GeoData (`core/geodata`)**: automatically discovers, validates, and fetches `geoip.dat` / `geosite.dat`, with clean rule priority resolution in `buildSplit` (manual domains/services -> GeoSite -> GeoIP -> default route).
 - **Adaptive self-learning (`AdaptiveStore`)**: failed/timed-out direct dials are learned into `learned_rules` and transparently routed through the tunnel on retry, with one-click promote or clear controls in the UI.
 - **Reworked Routing & Protocol UI**: global `Rule | Global` switch on `Home` and in the `Rules` tab, one-tap country direct bypass (`ru`/`su`/`xn--p1ai` + GeoIP/GeoSite + system proxy), compact service rulesets, ad blocking, protocol tuning (`fec`, `spread_mode`, `obfs`, `shape`, `preamble`, `rekey`), **DPI stealth level** presets (`Light` / `Balanced` / `Maximum`), and path diagnostics toggles.
