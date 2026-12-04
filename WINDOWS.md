@@ -1,200 +1,57 @@
 # Veil — Windows (alpha)
 
-Инструкция для тестера. Рассчитана на Windows 10/11 x64.
+[Русская версия](alpha-windows.ru.md)
 
-## Установка
+Tester guide for Windows 10/11 x64.
 
-1. Скачайте `veil-0.1.0-alpha.14-setup.exe` и запустите. Это обычный установщик для
-   текущего пользователя: права администратора не нужны, файлы лягут в
-   `%LOCALAPPDATA%\Veil`, профили — в `%APPDATA%\veil`. Если предыдущая сборка уже
-   стоит, ставится поверх неё: ссылку вставлять заново не нужно.
-2. На экране установки три галочки, все включены: «Add Veil to the Start menu»,
-   «Create a desktop shortcut», «Start Veil when the installer closes». Снимите
-   те, которые не нужны.
-3. SmartScreen покажет «Windows защитила ваш компьютер»: «Подробнее» → «Выполнить
-   в любом случае». Сборка не подписана, это ожидаемо.
-4. Запустите Veil из меню Пуск (или ярлыком с рабочего стола) и вставьте ссылку
-   `veil://…` (её выдаёт бот) в поле ключа, затем `Continue`.
+## Installation
 
-Если установщик не нужен: `veil-0.1.0-alpha.14-win64.zip` распаковывается целиком в
-отдельную папку, например `C:\Veil`, и запускается `veil_ui.exe` из неё. Рядом
-должны лежать `veil-core.exe` и `wintun.dll`, поэтому запускать прямо из архива
-нельзя.
+1. Download `veil-0.1.0-alpha.14-setup.exe` and run it. It installs per-user (no administrator privileges required): binaries live in `%LOCALAPPDATA%\Veil`, profiles and settings live in `%APPDATA%\veil`. Installing over a previous build keeps all servers and settings intact.
+2. Choose Start menu / desktop shortcut options and auto-launch on close.
+3. Windows SmartScreen may show "Windows protected your PC" on unsigned alpha builds — click **More info -> Run anyway**.
+4. Launch Veil and paste your `veil://…` link (or subscription URL) into the setup flow, then click **Continue**.
 
-Удаление — «Пуск» → `Uninstall Veil` (или Settings → Apps). Установщик закрывает
-клиент, возвращает системный прокси, если его оставил упавший сеанс, и удаляет
-файлы; профили и настройки остаются, если не поставить галочку «Also delete my
-profiles, settings and logs».
+Portable alternative: extract `veil-0.1.0-alpha.14-win64.zip` into its own folder (for example `C:\Veil`) and run `veil_ui.exe`. Keep `veil-core.exe` and `wintun.dll` next to it.
 
-Если клиент был спрятан в трей, установщик просит его выйти так же, как пункт
-`Quit Veil`: сначала снимается туннель, потом закрывается окно. Поэтому установка
-и удаление не спотыкаются о «Veil is still running», а папка после удаления
-исчезает целиком.
+Uninstall via **Start -> Uninstall Veil** (or Windows **Settings -> Apps**). The uninstaller gracefully shuts down a tray-hidden client, restores any system proxy setting, and optionally removes `%APPDATA%\veil` if "Also delete my profiles, settings and logs" is checked.
 
-## Первое подключение
+## First Connection
 
-Гид проведёт три шага:
+The onboarding flow has three steps:
+1. **Key / Subscription** — paste your `veil://…` link or subscription URL.
+2. **Capture mode** — leave **System proxy** selected with "Point the Windows proxy at Veil" enabled for non-admin operation (or choose **TUN** when running elevated).
+3. **Confirm** — click **Connect now**.
 
-1. **Ключ** — ссылка `veil://…`. Поле само скажет, распознало ли оно ссылку.
-2. **Способ захвата** — оставьте `System proxy` и включённый тумблер «Point the
-   Windows proxy at Veil». Это режим без прав администратора: браузер и всё, что
-   слушает системный прокси Windows, идёт через туннель.
-3. **Подтверждение** — `Connect now`.
+From there, `Home` gives one **Connect / Disconnect** button, current server and exit region (`Amsterdam · NL`), transport status, speed counters, and the core log panel.
 
-Дальше всё живёт на Home: одно действие `Connect` / `Disconnect`, состояние
-словом, скорости и лог ядра.
+## Multi-Device Support
 
-Под состоянием стоит имя выбранного сервера, а под ним — страна и город, откуда
-выходит трафик (`Amsterdam · NL`). Это ответ самого сервера о себе, а не данные с
-вашей машины: клиент один раз после подключения спрашивает через уже поднятый
-туннель, каким его видит интернет, и запоминает ответ до конца сеанса. Там же
-видно, что имя сервера берётся из ссылки (`msu`), а не печатается как
-`127.0.0.1`. В `Statistics` те же сведения подробнее: строка `exit` (внешний адрес
-и код страны) и `provider` (сеть, которой адрес принадлежит).
+One `veil://…` link can be used simultaneously across multiple devices (up to 8 per user link). Each device remembers its assigned tunnel IP across reconnects and network changes. (Alpha builds older than `alpha.6` only support single-device assignment.)
 
-## Несколько устройств на одной ссылке
+## Transferring Keys to Phone via QR
 
-Одна ссылка `veil://…` может работать сразу на нескольких устройствах — например,
-на этом компьютере и на телефоне. Сервер выдаёт каждому устройству свой адрес в
-туннеле и держит их одновременно, поэтому они не выбивают друг друга и больше не
-переподключаются по кругу.
+Open **Servers -> card menu (`⋮`) -> Show QR** and scan it with Veil on Android (**Servers -> Add server -> Scan a QR code**). Treat QR screenshots like private keys — the code contains your full `veil://…` credentials.
 
-- Каждое устройство помнит адрес, который занимало, и просит его же при следующем
-  подключении. После смены сети или перезапуска клиента адрес остаётся тем же.
-- Потолок — 8 устройств на одну ссылку. Сверх него сервер молчит так же, как на
-  незнакомый ключ; на Home это выглядит как `handshake timeout`.
-- Сборка alpha.6 и старше о таком режиме не знает: она занимает единственный адрес
-  пользователя и вытесняет остальные устройства. Чтобы ссылка жила на нескольких
-  устройствах, обновите их все. Одно старое устройство рядом с новыми уживается, но
-  первичный адрес оно всё равно забирает себе.
+## Subscriptions & Server Selection
 
-## Перенос ключа на телефон
+Paste an `https://…` subscription URL via **Servers -> Add subscription**. Click **Choose a server** on the subscription card to pick any server from the list; switching while connected cleanly reconnects once and resets counters.
 
-Перепечатывать ссылку не нужно: Servers → меню сервера (`⋮`) → **Show QR**, и
-наведите на экран камеру телефона (Android: `Add server` → `Scan a QR code`, или
-`Scan QR` в первом запуске). Код чёрно-белый и читается с любого расстояния, при
-котором виден целиком.
+## Coexisting with Other Proxies (Karing / v2rayN)
 
-Код содержит ту же ссылку, что и `Copy link`, — вместе с приватным ключом.
-Показывайте его только своему устройству и закрывайте, как только телефон
-прочитал: скриншот или фото кода — это тот же секрет.
+If another tool already owns the Windows system proxy, Veil refuses to silently overwrite it and shows a prompt on `Home`:
+- **Replace it with Veil** — takes over WinINET temporarily and restores the prior setting when disconnected or quit.
+- **Use TUN instead** — routes all IPv4 UDP+TCP traffic at L3 (requires running `veil_ui.exe` as Administrator).
 
-## Подписка и выбор сервера
+## Kill Switch
 
-Если бот выдал не одну ссылку, а URL подписки (обычно `https://…`), вставьте его
-тем же полем, что и ключ: Servers → `Add subscription`. Карточка появляется сразу
-и показывает, сколько серверов вернуло обновление.
+Available in **Settings -> Capture -> Block traffic when the tunnel drops** (`TUN` mode only, off by default). While connected, Windows Firewall allows outbound traffic only through `veil-core.exe`, the TUN adapter, and LAN/router DNS, restoring prior firewall policy on exit.
 
-- `Choose a server` на карточке раскрывает список: имя сервера, адрес и порядок
-  транспортов. Отмеченный строкой выше — тот, что уходит в туннель.
-- Выбор применяется сразу: если туннель поднят, он один раз переподключится на
-  новый сервер (счётчики обнулятся). Если профиль не активен, выбор просто
-  запомнится до следующего `Connect`.
-- Выбранный сервер переживает обновление подписки: клиент держится за ту же
-  ссылку, пока провайдер её отдаёт. Перестановка строк в файле сервер не меняет;
-  если выбранного сервера в новой версии нет — берётся первый.
-- `Refresh now` в меню карточки (`⋮`) обновляет список вручную; добавление URL уже
-  тянет подписку один раз.
+## Tray & Window Closing
 
-## Если на машине уже работает другой прокси
+Closing the window hides Veil to the notification area without dropping the tunnel (`Quit Veil` in the tray menu tears down routes/proxy cleanly before exiting). Adjust this under **Settings -> Window**.
 
-Karing, v2rayN и подобные держат системный прокси занятым. Veil не перетирает
-его молча: после `Connect` на Home появится панель с причиной и двумя кнопками.
+## Troubleshooting
 
-- `Replace it with Veil` — перехватить системный прокси. Прежнее значение
-  сохраняется и возвращается при остановке или закрытии окна, список исключений
-  пользователя не затирается.
-- `Use TUN instead` — весь IPv4 через туннель, включая UDP. Нужны права
-  администратора: закройте Veil и запустите `veil_ui.exe` от имени
-  администратора.
-
-## Kill switch
-
-Settings → Capture, переключатель `Block traffic when the tunnel drops`. Он есть
-только в `TUN`: в `System proxy` маршруты не трогаются, и запрещать нечего.
-
-Включённый, он на время сеанса меняет политику исходящих подключений Windows на
-«блокировать всё» и пропускает ровно три вещи: сам `veil-core.exe`, интерфейс
-туннеля и локальную сеть (роутер и его DNS). Смысл в одном сценарии: если клиент
-упал или его убили, половинки дефолта исчезают вместе с адаптером, и без файрвола
-каждое приложение молча вернулось бы на прямой маршрут. С файрволом трафик уходит
-в никуда.
-
-- По умолчанию **выключен**: забрать файрвол машины — не то решение, которое VPN
-  принимает за пользователя.
-- Нужны права администратора и включённый файрвол; если политику не дали применить
-  (например, её переопределяет Group Policy), старт честно падает с причиной, а не
-  делает вид, что закрыт.
-- Настройка идёт в комплекте с маршрутами: снятая галочка `Leave the routing table
-  alone` снимает и kill switch.
-- На выходе прежние настройки файрвола возвращаются; после жёсткого убийства
-  процесса их чинит следующий запуск клиента.
-- На Android аналог другой: системный **Always-on VPN** с блокировкой соединений.
-  Приложение не включает его само (Android не даёт такого API), но карточка в
-  Settings читает состояние и открывает нужный экран.
-
-## Блокировка сайтов
-
-Settings → Advanced → `Blocked sites`: по одному хосту или префиксу в строке,
-кнопка `Add ad hosts` добавляет типовой набор рекламных доменов.
-
-- В `System proxy` имя сайта известно до соединения, поэтому блокировка точная.
-- В `TUN` имя видно только в DNS-ответе, который прошёл через туннель. Если
-  резолвер стоит на роутере (обычное дело), DNS идёт мимо туннеля, и имена
-  остаются незаблокированными: укажите адрес или префикс.
-- Браузер с собственным DoH (Chrome/Firefox «Secure DNS») скрывает имена и от
-  системы — такая блокировка его не увидит.
-
-## Значок в трее и закрытие окна
-
-Сразу после запуска рядом с часами появляется значок Veil — независимо от того,
-подключён туннель или нет. Пока он стоит, клиент живёт, даже когда окна не видно.
-
-- Крестик в углу окна **не выключает туннель**, а прячет окно в трей. Так же ведёт
-  себя VPN и в других клиентах: свернуть окно — не то же самое, что разорвать
-  соединение. Значок при этом меняется на «живой» (тёмная плита), когда туннель
-  поднят.
-- Левый клик по значку возвращает окно. В меню по правому клику: `Open Veil`,
-  `Connect` / `Disconnect` (по текущему состоянию) и `Quit Veil`.
-- `Quit Veil` — единственный способ действительно выйти: он сначала корректно
-  останавливает туннель (снимает маршруты, возвращает системный прокси), потом
-  закрывает клиент.
-- Второй запуск Veil (ярлык, меню Пуск) не поднимает второй клиент, а показывает
-  уже работающее окно.
-- Если значок не поместился на панель задач, Windows спрятал его в overflow —
-  нажмите стрелку `^` слева от часов и перетащите значок на панель, чтобы он был
-  на виду.
-- Настройки → `Window`: «Keep an icon in the notification area» и «Close to the
-  notification area». Оба включены по умолчанию. Второй переключатель работает
-  только вместе с первым: без значка окно было бы нечем вернуть, поэтому клиент
-  такое сочетание не применяет. Если снять галочку «Close to the notification
-  area», крестик снова завершает клиент и снимает туннель.
-
-## Проверка, что трафик идёт через сервер
-
-Home → состояние `Connected`, ниже транспорт `wss` и растущие ↑/↓. В браузере
-откройте любой сервис определения IP — адрес должен быть серверным, а не
-домашним.
-
-## Что важно знать
-
-- Закрытие окна прячет его в трей и **не** останавливает туннель. Выход — `Quit
-  Veil` в меню значка или снятая галочка «Close to the notification area».
-- `System proxy` покрывает только приложения, которые уважают прокси Windows.
-  Игры, торренты и всё со своими сокетами идут мимо — для них нужен `TUN`.
-- Bypass-набор по умолчанию (локальная сеть, лаунчеры) уже включён: локалка и
-  роутер остаются доступны без туннеля. Правится в Settings → Bypass.
-- Ссылка `veil://…` — это учётный секрет (внутри приватный ключ и PSK). Не
-  пересылайте её никому, кроме своей машины.
-
-## Если не подключается
-
-1. Home показывает причину последней ошибки (`handshake timeout`, конфликт
-   прокси, нет сети).
-2. Значок `?` в шапке открывает справку; внизу — строка `core <версия>`.
-3. Пришлите в чат: версию ядра, текст ошибки с Home и три последних строки
-   панели `Log`. Ссылку присылать не нужно и не стоит.
-
-Провайдер иногда режет прямой UDP до сервера — это ожидаемо, клиент сам уходит
-на `wss` через Cloudflare. Если и `wss` не поднимается, нужен лог: он покажет,
-на каком шаге всё встало.
+1. Check the error banner on `Home` (`handshake timeout`, proxy conflict, offline).
+2. Open `?` in the top bar for `core <version>` diagnostics.
+3. Share your core version, error text, and the last lines from the `Log` panel (never share your `veil://` link).
