@@ -10,25 +10,25 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 | Platform | Version | Guide | Translation |
 | --- | --- | --- | --- |
 | Windows | `0.1.0-alpha.14` | [WINDOWS.md](WINDOWS.md) | [RU](WINDOWS.ru.md) |
-| Android | `0.1.0-alpha.14` (code `15`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
+| Android | `0.1.0-alpha.14` (code `16`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
 | Server | `0.1.0-alpha.13` | — | — |
 
 ## Release Assets (`v0.1.0-alpha.14`)
 
 | File | Size |
 | --- | --- |
-| [`veil-0.1.0-alpha.14-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-0.1.0-alpha.14-android.apk) | 110.1 MB |
-| [`veil-0.1.0-alpha.14-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-0.1.0-alpha.14-setup.exe) | 23.8 MB |
-| [`veil-0.1.0-alpha.14-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-0.1.0-alpha.14-win64.zip) | 23.3 MB |
+| [`veil-0.1.0-alpha.14-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-0.1.0-alpha.14-android.apk) | 110.7 MB |
+| [`veil-0.1.0-alpha.14-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-0.1.0-alpha.14-setup.exe) | 23.9 MB |
+| [`veil-0.1.0-alpha.14-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-0.1.0-alpha.14-win64.zip) | 23.4 MB |
 | [`veil-server-0.1.0-alpha.13-linux-amd64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-server-0.1.0-alpha.13-linux-amd64) | 19.3 MB |
 | [`veil-server-0.1.0-alpha.13-win64.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-server-0.1.0-alpha.13-win64.exe) | 19.6 MB |
 
 ## SHA256SUMS
 
 ```text
-5bc0f66923947e216a0933b9ed0479ab1d28917d292876002ce394b5a2f8abe5  veil-0.1.0-alpha.14-android.apk
-a86af43ed3d533480ea3a4163d7ce521fa56a3a56b819a18a17d0f2fe9064b9e  veil-0.1.0-alpha.14-setup.exe
-f34a6f75e66c65a240024407d6fc61564939ff7e68a65a35322314723cae8935  veil-0.1.0-alpha.14-win64.zip
+d0abe9e50634d16a3b29b96c9ed761008d44cf0d16bbab2eb7077a43ca793082  veil-0.1.0-alpha.14-android.apk
+1655b7bfd040ae018e95074858038696bdae5b4cbae992de8852ebd7113db8ad  veil-0.1.0-alpha.14-setup.exe
+d140094ec7b825b285f38260dd342ab5c864b06371e0c645779b684627e0e5f0  veil-0.1.0-alpha.14-win64.zip
 1966b6426c6f5927cc3500d02c08aa9ba644c5b5cf695d7ef9f7dc487cfc8cbe  veil-server-0.1.0-alpha.13-linux-amd64
 6607b78dd0eeba1f72233c8520d0bdd560b8873891bf1c5c0441cacbc16d5389  veil-server-0.1.0-alpha.13-win64.exe
 ```
@@ -40,7 +40,9 @@ Faster uploads, adaptive routing fallback, automatic GeoIP/GeoSite rules, and th
 - **Upload throughput**: eliminated cross-class stream/UDP mixing via `SameClassSpread` and 5-tuple flow pinning in `SendIP`; raised netstack rings (`channel.New(4096)` and 4 MiB send window); relaxed client upload FEC gating (`ExplicitFEC`); added per-path queue drop counters (`dropped`) to status and path views.
 - **Automatic GeoData (`core/geodata`)**: automatically discovers, validates, and fetches `geoip.dat` / `geosite.dat`, with clean rule priority resolution in `buildSplit` (manual domains/services -> GeoSite -> GeoIP -> default route).
 - **Adaptive self-learning (`AdaptiveStore`)**: failed/timed-out direct dials are learned into `learned_rules` and transparently routed through the tunnel on retry, with one-click promote or clear controls in the UI.
-- **Reworked Routing & Protocol UI**: global `Rule | Global` switch on `Home` and in the `Rules` tab, one-tap country direct bypass (`ru`/`su`/`xn--p1ai` + GeoIP/GeoSite + system proxy), compact service rulesets, ad blocking, protocol tuning (`fec`, `spread_mode`, `obfs`, `shape`, `preamble`, `rekey`), and path diagnostics toggles.
+- **Reworked Routing & Protocol UI**: global `Rule | Global` switch on `Home` and in the `Rules` tab, one-tap country direct bypass (`ru`/`su`/`xn--p1ai` + GeoIP/GeoSite + system proxy), compact service rulesets, ad blocking, protocol tuning (`fec`, `spread_mode`, `obfs`, `shape`, `preamble`, `rekey`), **DPI stealth level** presets (`Light` / `Balanced` / `Maximum`), and path diagnostics toggles.
+- **AmneziaWG 3.1-inspired Anti-AI DPI Stealth**: added `ObfsStealth` bimodal ACK-size flattening (`192–320` B floor without exceeding MTU budget), randomized pre-handshake `junk` / `auto` preambles with 2–14 ms IAT jitter, and ±20% probe interval jitter.
+- **GitHub Auto-Updater**: built-in release checks against `imsudoer/veil-releases` on startup and configurable background intervals, with SHA-256 verification and silent self-update on Windows / FileProvider APK install on Android.
 
 ## What's new in alpha.13
 
