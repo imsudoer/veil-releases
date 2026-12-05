@@ -2,43 +2,52 @@
 
 Public release and installer mirror for **Veil** (source code lives in a separate private repository).
 
-- **Latest release (v0.1.0-alpha.14)**: https://github.com/imsudoer/veil-releases/releases/tag/v0.1.0-alpha.14
+- **Latest release (v0.1.0-alpha.15)**: https://github.com/imsudoer/veil-releases/releases/tag/v0.1.0-alpha.15
 - **All releases**: https://github.com/imsudoer/veil-releases/releases
 
 ## Current Versions
 
 | Platform | Version | Guide | Translation |
 | --- | --- | --- | --- |
-| Windows | `0.1.0-alpha.14` | [WINDOWS.md](WINDOWS.md) | [RU](WINDOWS.ru.md) |
-| Android | `0.1.0-alpha.14` (code `17`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
-| Keenetic / Entware | `0.1.0-alpha.14` | [ENTWARE.md](ENTWARE.md) | [RU](ENTWARE.ru.md) |
+| Windows | `0.1.0-alpha.15` | [WINDOWS.md](WINDOWS.md) | [RU](WINDOWS.ru.md) |
+| Android | `0.1.0-alpha.15` (code `18`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
+| Keenetic / Entware | `0.1.0-alpha.15` | [ENTWARE.md](ENTWARE.md) | [RU](ENTWARE.ru.md) |
 | Server | `0.1.0-alpha.13` | — | — |
 
-## Release Assets (`v0.1.0-alpha.14`)
+## Release Assets (`v0.1.0-alpha.15`)
 
 | File | Size |
 | --- | --- |
-| [`veil-0.1.0-alpha.14-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-0.1.0-alpha.14-android.apk) | 110.7 MB |
-| [`veil-0.1.0-alpha.14-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-0.1.0-alpha.14-setup.exe) | 23.9 MB |
-| [`veil-0.1.0-alpha.14-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-0.1.0-alpha.14-win64.zip) | 23.4 MB |
-| [`veil-core_0.1.0-alpha.14_aarch64-3.10.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-core_0.1.0-alpha.14_aarch64-3.10.ipk) | 5.1 MB |
-| [`veil-core_0.1.0-alpha.14_armv7sf-k3.2.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-core_0.1.0-alpha.14_armv7sf-k3.2.ipk) | 5.4 MB |
-| [`veil-core_0.1.0-alpha.14_mipselsf-k3.4.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-core_0.1.0-alpha.14_mipselsf-k3.4.ipk) | 5.2 MB |
-| [`veil-server-0.1.0-alpha.13-linux-amd64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-server-0.1.0-alpha.13-linux-amd64) | 19.3 MB |
-| [`veil-server-0.1.0-alpha.13-win64.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.14/veil-server-0.1.0-alpha.13-win64.exe) | 19.6 MB |
+| [`veil-0.1.0-alpha.15-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-0.1.0-alpha.15-android.apk) | 110.7 MB |
+| [`veil-0.1.0-alpha.15-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-0.1.0-alpha.15-setup.exe) | 23.9 MB |
+| [`veil-0.1.0-alpha.15-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-0.1.0-alpha.15-win64.zip) | 23.4 MB |
+| [`veil-core_0.1.0-alpha.15_aarch64-3.10.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-core_0.1.0-alpha.15_aarch64-3.10.ipk) | 5.1 MB |
+| [`veil-core_0.1.0-alpha.15_armv7sf-k3.2.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-core_0.1.0-alpha.15_armv7sf-k3.2.ipk) | 5.4 MB |
+| [`veil-core_0.1.0-alpha.15_mipselsf-k3.4.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-core_0.1.0-alpha.15_mipselsf-k3.4.ipk) | 5.2 MB |
+| [`veil-server-0.1.0-alpha.13-linux-amd64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-server-0.1.0-alpha.13-linux-amd64) | 19.3 MB |
+| [`veil-server-0.1.0-alpha.13-win64.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-server-0.1.0-alpha.13-win64.exe) | 19.6 MB |
 
 ## SHA256SUMS
 
 ```text
-456ac79c39ac58efa28b52e9ee20971d25d68337903481470f353d4d4e78ca32  veil-0.1.0-alpha.14-android.apk
-e75a2be72520c3573a359675f91502df86d48e1c08b3d7968b8f5b21a0a1202d  veil-0.1.0-alpha.14-setup.exe
-67a655d7829b11cd1358b7550e5bda921b9dc2c1b86fe842ac87c9169b0db79e  veil-0.1.0-alpha.14-win64.zip
-6a1c35676c55ab43dcd9d92095457b540876bc6ea249149dab377378bd7210df  veil-core_0.1.0-alpha.14_aarch64-3.10.ipk
-a52aed2184aafcded0e1df5101095ec9ec9cadcc5a318c58f9140234dbe5cf6d  veil-core_0.1.0-alpha.14_armv7sf-k3.2.ipk
-841deaa4bc5e86c99d60783abad04498184e99baeda5c749190ae7f2bc735791  veil-core_0.1.0-alpha.14_mipselsf-k3.4.ipk
+efc280b6e9a6c82db96a846a19b76a4fb875fbcce963a9a5f1727a551070b122  veil-0.1.0-alpha.15-android.apk
+892b525004004fbfed18d61f4c53c663854c23d1b37181a2c0fd5d0b003c3720  veil-0.1.0-alpha.15-setup.exe
+1169a9fa19a2ee8a2f8ef5573c7de1086df8788e9e67a2f3b829335b44e821d1  veil-0.1.0-alpha.15-win64.zip
+aed0737b7718f6e70a6808622ba5e1ac33e0c7e35413d718f649f3aa1faea440  veil-core_0.1.0-alpha.15_aarch64-3.10.ipk
+0308f7967fc5d7928195bc999eda6fa4b2db50b9cf9b7fde56ddbb596e4cc193  veil-core_0.1.0-alpha.15_armv7sf-k3.2.ipk
+76014d8117be659488b7ad992e04f8d434c0e2c927f41e8615312db7298f58ea  veil-core_0.1.0-alpha.15_mipselsf-k3.4.ipk
 1966b6426c6f5927cc3500d02c08aa9ba644c5b5cf695d7ef9f7dc487cfc8cbe  veil-server-0.1.0-alpha.13-linux-amd64
 6607b78dd0eeba1f72233c8520d0bdd560b8873891bf1c5c0441cacbc16d5389  veil-server-0.1.0-alpha.13-win64.exe
 ```
+
+## What's new in alpha.15
+
+Upload & multipath stability improvements plus full Keenetic / Entware router packaging (Windows, Android & Keenetic).
+
+- **Stop `SameClassSpread` flapping between `udp` and `wss`**: anchored `SameClassSpread` (`rebuildSpread`) to the active path's delivery class and updated `pickActive` to rebuild the spread plan after `setActive` completes, preventing 2-second `[wss:100]` <-> `[udp:100]` flips on minor RTT jitter.
+- **Asymmetric uplink loss scoring (`TypeFeedback`)**: server-reported client-to-server upload loss (`txLossPm`) is now folded into `pathState.score()` (`max(rxLossPm, txLossPm)`), so paths throttled or dropping packets on upload automatically fail over to healthy `wss` instead of trapping TCP uploads on degraded UDP.
+- **Probe jitter headroom**: widened `spreadStaleAge` to `1.5 * probeIntervalStandby + 2 * rtt + 500 ms` so ±20% jittered standby probes do not transiently drop healthy backup paths.
+- **Keenetic / Entware router package (`veil setup`)**: added interactive `veil` router CLI, preconfigured `veil.conf` + `rules.txt` (preserved via `conffiles`), `BYPASS_GEOIP`/`BYPASS_GEOSITE`/`PROXY_GEOSITE`/`BLOCK_GEOSITE` rulesets, `STEALTH` presets, `TUN_SUBNETS` policy routing, and automated builds for `mipselsf-k3.4`, `aarch64-3.10`, and `armv7sf-k3.2`.
 
 ## What's new in alpha.14
 

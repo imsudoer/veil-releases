@@ -1,7 +1,7 @@
 {
-    "windows":  "0.1.0-alpha.14",
-    "android":  "0.1.0-alpha.14",
-    "androidCode":  17,
-    "entware":  "0.1.0-alpha.14",
+    "windows":  "0.1.0-alpha.15",
+    "android":  "0.1.0-alpha.15",
+    "androidCode":  18,
+    "entware":  "0.1.0-alpha.15",
     "server":  "0.1.0-alpha.13"
 }
