@@ -7,7 +7,7 @@ Tester guide for Android 8.0+ (`arm64` / `x86_64`).
 ## Installation
 
 1. If you previously installed **alpha.2 or earlier**, uninstall it first (signing changed in `alpha.3`). Builds from **alpha.3 onward** upgrade directly in place.
-2. Download `veil-0.1.0-alpha.15-android.apk` and open it on your device.
+2. Download `veil-0.1.0-alpha.16-android.apk` and open it on your device.
 3. Grant "Install unknown apps" permission when prompted by Android (Play Protect may warn that the app is not from Play Store — tap **Install anyway**).
 4. Open Veil, paste your `veil://…` link (or scan QR from desktop), and tap **Continue**.
 
@@ -25,7 +25,7 @@ One `veil://…` link supports up to 8 simultaneous devices (`alpha.6+`). On des
 ## Auto-Updates, Routing & DPI Stealth
 
 - **Auto-updates**: Veil checks `imsudoer/veil-releases` automatically (configured under **Settings -> Updates**), verifies SHA-256 checksums against `SHA256SUMS`, and launches Android's system package installer (`Install unknown apps` prompted on first self-update).
-- **Routing & Rules**: use the `Rules` tab or `Home` switch for **Rule | Global** mode, ad blocking, and per-service block rules.
+- **Routing & Rules**: full parity with desktop — switch between **Rule | Global** mode, enable one-tap **Bypass country direct** (`RU` / `BY` / `KZ` via GeoIP/GeoSite), turn on **Adaptive self-learning**, toggle **Block ads**, update `geoip.dat` / `geosite.dat` over the tunnel, and pick **Direct**, **Proxy**, or **Block** per service.
 - **Anti-DPI Stealth Level (`Settings -> Protocol`)**: pick **Light**, **Balanced**, or **Maximum** presets (`obfs=stealth`, randomized `auto`/`junk` preambles, cover shaping, and multipath spread control).
 
 ## Controls & Background Behavior

@@ -2,43 +2,51 @@
 
 Public release and installer mirror for **Veil** (source code lives in a separate private repository).
 
-- **Latest release (v0.1.0-alpha.15)**: https://github.com/imsudoer/veil-releases/releases/tag/v0.1.0-alpha.15
+- **Latest release (v0.1.0-alpha.16)**: https://github.com/imsudoer/veil-releases/releases/tag/v0.1.0-alpha.16
 - **All releases**: https://github.com/imsudoer/veil-releases/releases
 
 ## Current Versions
 
 | Platform | Version | Guide | Translation |
 | --- | --- | --- | --- |
-| Windows | `0.1.0-alpha.15` | [WINDOWS.md](WINDOWS.md) | [RU](WINDOWS.ru.md) |
-| Android | `0.1.0-alpha.15` (code `18`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
-| Keenetic / Entware | `0.1.0-alpha.15` | [ENTWARE.md](ENTWARE.md) | [RU](ENTWARE.ru.md) |
+| Windows | `0.1.0-alpha.16` | [WINDOWS.md](WINDOWS.md) | [RU](WINDOWS.ru.md) |
+| Android | `0.1.0-alpha.16` (code `19`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
+| Keenetic / Entware | `0.1.0-alpha.16` | [ENTWARE.md](ENTWARE.md) | [RU](ENTWARE.ru.md) |
 | Server | `0.1.0-alpha.13` | — | — |
 
-## Release Assets (`v0.1.0-alpha.15`)
+## Release Assets (`v0.1.0-alpha.16`)
 
 | File | Size |
 | --- | --- |
-| [`veil-0.1.0-alpha.15-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-0.1.0-alpha.15-android.apk) | 110.7 MB |
-| [`veil-0.1.0-alpha.15-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-0.1.0-alpha.15-setup.exe) | 23.9 MB |
-| [`veil-0.1.0-alpha.15-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-0.1.0-alpha.15-win64.zip) | 23.4 MB |
-| [`veil-core_0.1.0-alpha.15_aarch64-3.10.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-core_0.1.0-alpha.15_aarch64-3.10.ipk) | 5.1 MB |
-| [`veil-core_0.1.0-alpha.15_armv7sf-k3.2.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-core_0.1.0-alpha.15_armv7sf-k3.2.ipk) | 5.4 MB |
-| [`veil-core_0.1.0-alpha.15_mipselsf-k3.4.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-core_0.1.0-alpha.15_mipselsf-k3.4.ipk) | 5.2 MB |
-| [`veil-server-0.1.0-alpha.13-linux-amd64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-server-0.1.0-alpha.13-linux-amd64) | 19.3 MB |
-| [`veil-server-0.1.0-alpha.13-win64.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.15/veil-server-0.1.0-alpha.13-win64.exe) | 19.6 MB |
+| [`veil-0.1.0-alpha.16-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-android.apk) | 111.5 MB |
+| [`veil-0.1.0-alpha.16-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-setup.exe) | 23.9 MB |
+| [`veil-0.1.0-alpha.16-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-win64.zip) | 23.4 MB |
+| [`veil-core_0.1.0-alpha.16_aarch64-3.10.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-core_0.1.0-alpha.16_aarch64-3.10.ipk) | 5.1 MB |
+| [`veil-core_0.1.0-alpha.16_armv7sf-k3.2.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-core_0.1.0-alpha.16_armv7sf-k3.2.ipk) | 5.4 MB |
+| [`veil-core_0.1.0-alpha.16_mipselsf-k3.4.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-core_0.1.0-alpha.16_mipselsf-k3.4.ipk) | 5.2 MB |
+| [`veil-server-0.1.0-alpha.13-linux-amd64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-server-0.1.0-alpha.13-linux-amd64) | 19.3 MB |
+| [`veil-server-0.1.0-alpha.13-win64.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-server-0.1.0-alpha.13-win64.exe) | 19.6 MB |
 
 ## SHA256SUMS
 
 ```text
-efc280b6e9a6c82db96a846a19b76a4fb875fbcce963a9a5f1727a551070b122  veil-0.1.0-alpha.15-android.apk
-892b525004004fbfed18d61f4c53c663854c23d1b37181a2c0fd5d0b003c3720  veil-0.1.0-alpha.15-setup.exe
-1169a9fa19a2ee8a2f8ef5573c7de1086df8788e9e67a2f3b829335b44e821d1  veil-0.1.0-alpha.15-win64.zip
-aed0737b7718f6e70a6808622ba5e1ac33e0c7e35413d718f649f3aa1faea440  veil-core_0.1.0-alpha.15_aarch64-3.10.ipk
-0308f7967fc5d7928195bc999eda6fa4b2db50b9cf9b7fde56ddbb596e4cc193  veil-core_0.1.0-alpha.15_armv7sf-k3.2.ipk
-76014d8117be659488b7ad992e04f8d434c0e2c927f41e8615312db7298f58ea  veil-core_0.1.0-alpha.15_mipselsf-k3.4.ipk
+d6de33bea6e0075b9a0b8d5cc9699b94728c155c804a91a6c291d486b75374dc  veil-0.1.0-alpha.16-android.apk
+c1c8f320d9bd4f92cad2d2e2b71efcba0a2da9c7612f816af5a3fb74a56f18d5  veil-0.1.0-alpha.16-setup.exe
+9168c101ae9de48a2eb87507124fe7551dded8ab818926789a6fbbfe8e4d7b17  veil-0.1.0-alpha.16-win64.zip
+1d54ec9b50d4a23f31043965aee96be6f4c52621f11dba6f1c611fbc9d8affd0  veil-core_0.1.0-alpha.16_aarch64-3.10.ipk
+8e9dfb1402a55394dffee93657948e531213686987edab30023106d2dae36c0e  veil-core_0.1.0-alpha.16_armv7sf-k3.2.ipk
+5bdce58cd46c1dfd71957f1a0eb456b4b9014cc74e2f7399cd6593737bf203c8  veil-core_0.1.0-alpha.16_mipselsf-k3.4.ipk
 1966b6426c6f5927cc3500d02c08aa9ba644c5b5cf695d7ef9f7dc487cfc8cbe  veil-server-0.1.0-alpha.13-linux-amd64
 6607b78dd0eeba1f72233c8520d0bdd560b8873891bf1c5c0441cacbc16d5389  veil-server-0.1.0-alpha.13-win64.exe
 ```
+
+## What's new in alpha.16
+
+Full split routing, smart presets, GeoIP/GeoSite databases, and adaptive self-learning brought to Android with full desktop parity (Windows, Android & Keenetic).
+
+- **Android split-routing TUN (`core/tunrouter`, `core/split`)**: Android now enables `Rule | Global` mode switching, one-tap country bypass presets (`RU` / `BY` / `KZ` with `.ru/.su/.рф` + GeoIP/GeoSite), **Adaptive self-learning** (automatic direct-to-tunnel failover stored per host in `learned-rules.json`), `category-ads-all` GeoSite ad blocking, and per-service `Direct` / `Proxy` / `Block` actions without touching `VpnService.Builder` routes.
+- **Android GeoData & Learned Rules bridge (`mobile/veil.go`, `MainActivity.kt`, `MobileCore`)**: exposes `geoDataStatus`, `updateGeoData` (downloads `geoip.dat` & `geosite.dat` directly over the active tunnel when needed, plus deferred background sync after connect), `learnedRules`, and `clearLearnedRules` across `gomobile` and Flutter.
+- **Shared routing compiler (`core/split`)**: deduplicated desktop and mobile rule loading, GeoIP/GeoSite expansion, and `ProxyRoute` logic into one shared Go package.
 
 ## What's new in alpha.15
 
