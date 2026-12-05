@@ -18,7 +18,7 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 
 | File | Size |
 | --- | --- |
-| [`veil-0.1.0-alpha.16-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-android.apk) | 111.7 MB |
+| [`veil-0.1.0-alpha.16-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-android.apk) | 111.8 MB |
 | [`veil-0.1.0-alpha.16-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-setup.exe) | 24 MB |
 | [`veil-0.1.0-alpha.16-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-win64.zip) | 23.5 MB |
 | [`veil-core_0.1.0-alpha.16_aarch64-3.10.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-core_0.1.0-alpha.16_aarch64-3.10.ipk) | 5.1 MB |
@@ -32,12 +32,12 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 ## SHA256SUMS
 
 ```text
-110bdec125de00c1f9ca2cbf1aacbb60885f567c6f41b1dc9a15465db862e34f  veil-0.1.0-alpha.16-android.apk
-b19f60d41a90ebc337bccac9b672c53b4f5c243e94fb92108fa12316a9e54aca  veil-0.1.0-alpha.16-setup.exe
-2a89fb618f2b87cd2c5712d582a395ea3d47d80c238099dc8f885b62f81ba08f  veil-0.1.0-alpha.16-win64.zip
-5708151e28596f007de5dd011d44a483e4578656b37a0112fadb11f4530cca75  veil-core_0.1.0-alpha.16_aarch64-3.10.ipk
-192e4a7b25fe5c8fc5d5ba1b3f2797b4bdd566079f6703d11750e61cfee67963  veil-core_0.1.0-alpha.16_armv7sf-k3.2.ipk
-6c120ebf68fcd871f3445dd35318ca0ecff9e011f18964469993da80173639bc  veil-core_0.1.0-alpha.16_mipselsf-k3.4.ipk
+9b69414bc3c34bf73890f41f55f2e09b739b621e5576b40cd8767bec1cc4b179  veil-0.1.0-alpha.16-android.apk
+f398336ef761e618d555c6dbc46b468bfcb513eeeea215b49db7fcddf4eb624b  veil-0.1.0-alpha.16-setup.exe
+1fc2af3455003fa15ba06467676bc5e239e576379244c549e6d56ac52c2eeceb  veil-0.1.0-alpha.16-win64.zip
+5145e7dca052fdf8b4a574b2f0f2a41aaabaf5f3d26a67fc0cdff1444afc674f  veil-core_0.1.0-alpha.16_aarch64-3.10.ipk
+983d88b50565f7f70b4739e83c777e987238d0ba27b00dce9c303eac476eda83  veil-core_0.1.0-alpha.16_armv7sf-k3.2.ipk
+a32a8686b41beec9699957d56fc4b4a840d9b35b32ed30156c2e7ce6a2c67f4b  veil-core_0.1.0-alpha.16_mipselsf-k3.4.ipk
 966b8bfc2f8bac93ea84e39b3ed28808af465a5c2efe908971b5bde344d2b8a6  veil-server-0.1.0-alpha.16-linux-amd64
 2d77e1de12194f4ab363fa1191bbf189303e2d54ee9691f4765d9ef780054f59  veil-server-0.1.0-alpha.16-linux-arm64
 ca0c83b9dbc607cdee8be12471e1a4646e9385b4b03c7016ad2ec6546a0fdf4d  veil-server-0.1.0-alpha.16-linux-armv7
@@ -53,6 +53,8 @@ Full split routing, smart presets, GeoIP/GeoSite databases, and adaptive self-le
 - **Shared routing compiler (`core/split`)**: deduplicated desktop and mobile rule loading, GeoIP/GeoSite expansion, and `ProxyRoute` logic into one shared Go package.
 - **Linux ARM server builds**: added prebuilt static `veil-server-<version>-linux-arm64` (`aarch64`) and `veil-server-<version>-linux-armv7` (`armhf`) binaries alongside `linux-amd64` and `win64.exe`.
 - **VK account sign-in for `vk-turn` whitelist fallback (`core/vk`)**: VK disabled anonymous calls (`error_code 960/9005`); Veil now supports signing into VK inside Settings (native WebView on Android, Edge/Chrome app popup on Windows), pasting `cookies.txt` / JSON / token (`veil-core vk` / `-vk-cookies` / Keenetic `VK_COOKIES`), and exporting stored cookies for routers without putting account secrets into `veil://` links.
+- **Yandex Telemost TURN whitelist fallback (`core/telemost`)**: added anonymous guest-join (and authenticated `Session_id` room creation) credential resolution via `telemost.yandex.ru` / `cloud-api.yandex.ru` TURN relays through `-telemost` / `Options.Telemost`, alongside `vk-turn`.
+- **Windows UAC elevation prompt for TUN mode**: when TUN mode is selected or fails with `Access is denied` without administrator rights, Veil now offers a one-click **Restart as administrator** button in Home error notes and Settings → Capture (`ShellExecuteExW` `runas` relaunch).
 
 ## What's new in alpha.15
 
