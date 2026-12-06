@@ -18,7 +18,7 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 
 | File | Size |
 | --- | --- |
-| [`veil-0.1.0-alpha.16-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-android.apk) | 111.8 MB |
+| [`veil-0.1.0-alpha.16-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-android.apk) | 112 MB |
 | [`veil-0.1.0-alpha.16-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-setup.exe) | 24 MB |
 | [`veil-0.1.0-alpha.16-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-win64.zip) | 23.5 MB |
 | [`veil-core_0.1.0-alpha.16_aarch64-3.10.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-core_0.1.0-alpha.16_aarch64-3.10.ipk) | 5.1 MB |
@@ -26,22 +26,22 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 | [`veil-core_0.1.0-alpha.16_mipselsf-k3.4.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-core_0.1.0-alpha.16_mipselsf-k3.4.ipk) | 5.2 MB |
 | [`veil-server-0.1.0-alpha.16-linux-amd64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-server-0.1.0-alpha.16-linux-amd64) | 19.4 MB |
 | [`veil-server-0.1.0-alpha.16-linux-arm64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-server-0.1.0-alpha.16-linux-arm64) | 17 MB |
-| [`veil-server-0.1.0-alpha.16-linux-armv7`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-server-0.1.0-alpha.16-linux-armv7) | 17.2 MB |
-| [`veil-server-0.1.0-alpha.16-win64.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-server-0.1.0-alpha.16-win64.exe) | 19.6 MB |
+| [`veil-server-0.1.0-alpha.16-linux-armv7`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-server-0.1.0-alpha.16-linux-armv7) | 17.3 MB |
+| [`veil-server-0.1.0-alpha.16-win64.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-server-0.1.0-alpha.16-win64.exe) | 19.7 MB |
 
 ## SHA256SUMS
 
 ```text
-9b69414bc3c34bf73890f41f55f2e09b739b621e5576b40cd8767bec1cc4b179  veil-0.1.0-alpha.16-android.apk
-f398336ef761e618d555c6dbc46b468bfcb513eeeea215b49db7fcddf4eb624b  veil-0.1.0-alpha.16-setup.exe
-1fc2af3455003fa15ba06467676bc5e239e576379244c549e6d56ac52c2eeceb  veil-0.1.0-alpha.16-win64.zip
-5145e7dca052fdf8b4a574b2f0f2a41aaabaf5f3d26a67fc0cdff1444afc674f  veil-core_0.1.0-alpha.16_aarch64-3.10.ipk
-983d88b50565f7f70b4739e83c777e987238d0ba27b00dce9c303eac476eda83  veil-core_0.1.0-alpha.16_armv7sf-k3.2.ipk
-a32a8686b41beec9699957d56fc4b4a840d9b35b32ed30156c2e7ce6a2c67f4b  veil-core_0.1.0-alpha.16_mipselsf-k3.4.ipk
-966b8bfc2f8bac93ea84e39b3ed28808af465a5c2efe908971b5bde344d2b8a6  veil-server-0.1.0-alpha.16-linux-amd64
-2d77e1de12194f4ab363fa1191bbf189303e2d54ee9691f4765d9ef780054f59  veil-server-0.1.0-alpha.16-linux-arm64
-ca0c83b9dbc607cdee8be12471e1a4646e9385b4b03c7016ad2ec6546a0fdf4d  veil-server-0.1.0-alpha.16-linux-armv7
-34bfdbd129bcbcc4c09684d11678fa3525e840a5bcb282536b93f4e2fffd5b42  veil-server-0.1.0-alpha.16-win64.exe
+0a81ada86db0dd3cd705f4dd80db8ce46ee098357d7d649994b832501734d09c  veil-0.1.0-alpha.16-android.apk
+512a2f58c1366fcb774bb944bbdade8a2170ae692c22989d2a6b7ae4310c30fa  veil-0.1.0-alpha.16-setup.exe
+89b30145f7aa741b4e154b2b481bb30339b3a24c0206527f01d9856035c54f69  veil-0.1.0-alpha.16-win64.zip
+477f0fcbc767da3d7bf9d98b58cd859d4366cb4bc8cbd94a54158040f588b749  veil-core_0.1.0-alpha.16_aarch64-3.10.ipk
+cfa4b5976673edce9f905260823d2fd27101393f83680ea87a78327c864e883a  veil-core_0.1.0-alpha.16_armv7sf-k3.2.ipk
+f80b1ea6b397c90af6be0829e72b701c843fb55d105466aab8996f52ed9278de  veil-core_0.1.0-alpha.16_mipselsf-k3.4.ipk
+d0fca43b020a218975f723692c3bacef5eda562fdbb222f3538f7118c8dc0480  veil-server-0.1.0-alpha.16-linux-amd64
+426c514002361562bae104fb33ccf88029428e6e3808ea109a0c5072397e5ad9  veil-server-0.1.0-alpha.16-linux-arm64
+a95b9eba3b2826234be00dead5682878ac4ad1bd7d9447d76068aa25143915b5  veil-server-0.1.0-alpha.16-linux-armv7
+c556164694bc351a3f5a6e02c8b0045ec520566af266630492a58b89bd6d8fb9  veil-server-0.1.0-alpha.16-win64.exe
 ```
 
 ## What's new in alpha.16
@@ -53,6 +53,7 @@ Full split routing, smart presets, GeoIP/GeoSite databases, and adaptive self-le
 - **Shared routing compiler (`core/split`)**: deduplicated desktop and mobile rule loading, GeoIP/GeoSite expansion, and `ProxyRoute` logic into one shared Go package.
 - **Linux ARM server builds**: added prebuilt static `veil-server-<version>-linux-arm64` (`aarch64`) and `veil-server-<version>-linux-armv7` (`armhf`) binaries alongside `linux-amd64` and `win64.exe`.
 - **VK account sign-in for `vk-turn` whitelist fallback (`core/vk`)**: VK disabled anonymous calls (`error_code 960/9005`); Veil now supports signing into VK inside Settings (native WebView on Android, Edge/Chrome app popup on Windows), pasting `cookies.txt` / JSON / token (`veil-core vk` / `-vk-cookies` / Keenetic `VK_COOKIES`), and exporting stored cookies for routers without putting account secrets into `veil://` links.
+- **Anonymous VK Teams TURN fallback (`core/vk/teams.go`)**: ported guest registration + OK Calls conversation minting from `qWDTT v1.5.0` (`u.myteam.vmailru.net` -> `calls.okcdn.ru`, 2-hour local credential cache and rate-limit guard). Works with `-vk-hash vkteams`, with `-turn-endpoint` links that omit `vkh`, and automatically as a fallback whenever existing `veil://` links hit VK's anonymous-call block (`error_code 960/9005`) without a signed-in VK account.
 - **Yandex Telemost TURN whitelist fallback (`core/telemost`)**: added anonymous guest-join (and authenticated `Session_id` room creation) credential resolution via `telemost.yandex.ru` / `cloud-api.yandex.ru` TURN relays through `-telemost` / `Options.Telemost`, alongside `vk-turn`.
 - **Windows UAC elevation prompt for TUN mode**: when TUN mode is selected or fails with `Access is denied` without administrator rights, Veil now offers a one-click **Restart as administrator** button in Home error notes and Settings → Capture (`ShellExecuteExW` `runas` relaunch).
 

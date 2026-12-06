@@ -33,6 +33,7 @@ One `veil://…` link can be used simultaneously across multiple devices (up to 
 - **Auto-updates**: Veil checks `imsudoer/veil-releases` on startup and periodically (configured under **Settings -> Updates**). When a newer release is available, Veil offers **Download & install** (verifies SHA-256 and runs a silent in-place upgrade that preserves your active tunnel), **Later**, or **Skip version**.
 - **Routing (`Rules` tab & `Home`)**: switch between **Rule** and **Global** routing, toggle one-tap country direct bypass (e.g. `.ru` + GeoIP/GeoSite), inspect **Self-learned routes** (`AdaptiveStore` promotes failing direct sites to tunnel automatically), and toggle built-in ad blocking.
 - **Anti-DPI Stealth Level (`Settings -> Protocol`)**: pick **Light (speed)**, **Balanced**, or **Maximum** (or tune `obfs=stealth`, `preamble=auto|junk`, `shape=browse|call`, `spread_mode=auto`, and `fec` individually).
+- **Whitelist TURN Fallback (`Settings -> VK account`, VK Teams & Telemost)**: if anonymous VK calls are blocked (`error_code 960/9005`) and no VK account is signed in, Veil automatically falls back to anonymous **VK Teams** guest TURN (`vkteams`) without needing an account or call URL. You can also sign in under **Settings -> VK account** (or use open **Yandex Telemost** links `telemost.yandex.ru/j/...` in `vkh` / `-telemost`).
 
 ## Transferring Keys to Phone via QR
 
@@ -46,7 +47,7 @@ Paste an `https://…` subscription URL via **Servers -> Add subscription**. Cli
 
 If another tool already owns the Windows system proxy, Veil refuses to silently overwrite it and shows a prompt on `Home`:
 - **Replace it with Veil** — takes over WinINET temporarily and restores the prior setting when disconnected or quit.
-- **Use TUN instead** — routes all IPv4 UDP+TCP traffic at L3 (requires running `veil_ui.exe` as Administrator).
+- **Use TUN instead** — routes all IPv4 UDP+TCP traffic at L3 (needs administrator rights; if running un-elevated, click **Restart as administrator** in `Settings -> Capture` or inside the `Access is denied` error card on `Home` to relaunch via UAC).
 
 ## Kill Switch
 

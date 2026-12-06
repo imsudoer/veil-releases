@@ -43,6 +43,7 @@ Other helper subcommands:
 veil status                             # service, rulesets, stealth & geodata cache status
 veil rules add proxy .example.com       # append rule to /opt/etc/veil/rules.txt
 veil set STEALTH=maximum                # update /opt/etc/veil/veil.conf option
+veil vk import /tmp/vk-cookies.txt      # import VK cookies exported from desktop/Android
 veil geodata update                     # refresh geoip.dat & geosite.dat
 veil doctor                             # test transports from the router
 veil logs -f                            # follow /opt/var/log/veil.log
@@ -138,6 +139,8 @@ EXTRA='-only wss -fec 2:1:512 -obfs stealth -preamble auto -spread-mode auto -ru
 - `-obfs stealth` / `-preamble auto` — anti-AI DPI small-packet padding (`[192, 320]` B floor) and randomized pre-handshake decoy sequences with IAT jitter.
 - `-spread-mode auto` — pins each TCP/UDP flow to a single same-class path so reliable `wss` and datagram `udp` never reorder one connection.
 - `-pacing <bps>` — token-bucket egress pacer for narrow uplinks.
+- `-vk-cookies <spec>` / `VK_COOKIES` in `/opt/etc/veil/veil.conf` (populated cleanly via `veil vk import`, or export from desktop/Android UI) — VK account cookies/token for `vk-turn` whitelist fallback since VK disabled anonymous calls.
+- `-telemost <link[,link...]>` — Yandex Telemost room URL(s) (`https://telemost.yandex.ru/j/...`, anonymous guest join without an account) as an extra whitelist TURN fallback alongside `-vk-hash`.
 - `-rules` / `-geoip` / `-geosite` / `-proxy-geosite` / `-block` — traffic split rules (note `veil-core geodata update` fetches `geoip.dat` / `geosite.dat` automatically).
 - `-rekey 2h` — idle key rotation interval.
 

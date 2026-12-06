@@ -52,6 +52,7 @@ veil setup
 veil status                             # статус туннеля, рулсетов, стелс-режима и geodata
 veil rules add proxy .example.com       # добавить правило в /opt/etc/veil/rules.txt
 veil set STEALTH=maximum                # поменять параметр в /opt/etc/veil/veil.conf
+veil vk import /tmp/vk-cookies.txt      # импорт VK кук/токена, выгруженных с ПК/телефона
 veil geodata update                     # обновить geoip.dat и geosite.dat
 veil doctor                             # проверить транспорты из сети роутера
 veil logs -f                            # смотреть /opt/var/log/veil.log
@@ -190,6 +191,8 @@ EXTRA='-only wss -fec 2:1:512 -pacing 20000000 -rules /opt/etc/veil/rules.txt'
 - `-fec 2:1:512` — Reed-Solomon для путей с потерей 1–2 %; parity включается
   только по факту потерь, на чистой линии бесплатен.
 - `-pacing 20000000` — сгладить burst'ы под слабый канал (бит/с).
+- `-vk-cookies` / `VK_COOKIES` в `/opt/etc/veil/veil.conf` (удобнее всего через `veil vk import`, скопировав куки из `Settings → VK account` на ПК или телефоне) — авторизация для `vk-turn` после отключения анонимных звонков в ВК.
+- `-telemost <ссылка>` — комната **Яндекс Телемоста** (`https://telemost.yandex.ru/j/...`, работает анонимно без аккаунта) в качестве TURN-резерва под белые списки в дополнение к `-vk-hash`.
 - `-rules`/`-geoip`/`-geosite`/`-block` — фильтры по адресам; в proxy-режиме
   решение принимается на соединение и сначала по имени, в tun — только по
   адресу.
