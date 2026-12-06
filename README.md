@@ -2,47 +2,56 @@
 
 Public release and installer mirror for **Veil** (source code lives in a separate private repository).
 
-- **Latest release (v0.1.0-alpha.16)**: https://github.com/imsudoer/veil-releases/releases/tag/v0.1.0-alpha.16
+- **Latest release (v0.1.0-alpha.17)**: https://github.com/imsudoer/veil-releases/releases/tag/v0.1.0-alpha.17
 - **All releases**: https://github.com/imsudoer/veil-releases/releases
 
 ## Current Versions
 
 | Platform | Version | Guide | Translation |
 | --- | --- | --- | --- |
-| Windows | `0.1.0-alpha.16` | [WINDOWS.md](WINDOWS.md) | [RU](WINDOWS.ru.md) |
-| Android | `0.1.0-alpha.16` (code `19`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
-| Keenetic / Entware | `0.1.0-alpha.16` | [ENTWARE.md](ENTWARE.md) | [RU](ENTWARE.ru.md) |
-| Server | `0.1.0-alpha.16` | — | — |
+| Windows | `0.1.0-alpha.17` | [WINDOWS.md](WINDOWS.md) | [RU](WINDOWS.ru.md) |
+| Android | `0.1.0-alpha.17` (code `20`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
+| Keenetic / Entware | `0.1.0-alpha.17` | [ENTWARE.md](ENTWARE.md) | [RU](ENTWARE.ru.md) |
+| Server | `0.1.0-alpha.17` | — | — |
 
-## Release Assets (`v0.1.0-alpha.16`)
+## Release Assets (`v0.1.0-alpha.17`)
 
 | File | Size |
 | --- | --- |
-| [`veil-0.1.0-alpha.16-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-android.apk) | 112 MB |
-| [`veil-0.1.0-alpha.16-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-setup.exe) | 24 MB |
-| [`veil-0.1.0-alpha.16-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-0.1.0-alpha.16-win64.zip) | 23.5 MB |
-| [`veil-core_0.1.0-alpha.16_aarch64-3.10.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-core_0.1.0-alpha.16_aarch64-3.10.ipk) | 5.1 MB |
-| [`veil-core_0.1.0-alpha.16_armv7sf-k3.2.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-core_0.1.0-alpha.16_armv7sf-k3.2.ipk) | 5.4 MB |
-| [`veil-core_0.1.0-alpha.16_mipselsf-k3.4.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-core_0.1.0-alpha.16_mipselsf-k3.4.ipk) | 5.2 MB |
-| [`veil-server-0.1.0-alpha.16-linux-amd64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-server-0.1.0-alpha.16-linux-amd64) | 19.4 MB |
-| [`veil-server-0.1.0-alpha.16-linux-arm64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-server-0.1.0-alpha.16-linux-arm64) | 17 MB |
-| [`veil-server-0.1.0-alpha.16-linux-armv7`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-server-0.1.0-alpha.16-linux-armv7) | 17.3 MB |
-| [`veil-server-0.1.0-alpha.16-win64.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.16/veil-server-0.1.0-alpha.16-win64.exe) | 19.7 MB |
+| [`veil-0.1.0-alpha.17-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-0.1.0-alpha.17-android.apk) | 112 MB |
+| [`veil-0.1.0-alpha.17-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-0.1.0-alpha.17-setup.exe) | 24 MB |
+| [`veil-0.1.0-alpha.17-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-0.1.0-alpha.17-win64.zip) | 23.5 MB |
+| [`veil-core_0.1.0-alpha.17_aarch64-3.10.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-core_0.1.0-alpha.17_aarch64-3.10.ipk) | 5.1 MB |
+| [`veil-core_0.1.0-alpha.17_armv7sf-k3.2.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-core_0.1.0-alpha.17_armv7sf-k3.2.ipk) | 5.4 MB |
+| [`veil-core_0.1.0-alpha.17_mipselsf-k3.4.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-core_0.1.0-alpha.17_mipselsf-k3.4.ipk) | 5.2 MB |
+| [`veil-server-0.1.0-alpha.17-linux-amd64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-server-0.1.0-alpha.17-linux-amd64) | 19.4 MB |
+| [`veil-server-0.1.0-alpha.17-linux-arm64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-server-0.1.0-alpha.17-linux-arm64) | 17 MB |
+| [`veil-server-0.1.0-alpha.17-linux-armv7`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-server-0.1.0-alpha.17-linux-armv7) | 17.3 MB |
+| [`veil-server-0.1.0-alpha.17-win64.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-server-0.1.0-alpha.17-win64.exe) | 19.7 MB |
 
 ## SHA256SUMS
 
 ```text
-4857bd8634c93a1ac5aa1c7fe8c3fa203eaee8738f993f6549037cb2d693118d  veil-0.1.0-alpha.16-android.apk
-d563b3b48dd5896f3cfda0d8725ba08cf5fdb526f48d540575873bbbe4196b28  veil-0.1.0-alpha.16-setup.exe
-89d9f546b4ba21094e3494af205055b9598bc4914730ec0580e253f96df8ccab  veil-0.1.0-alpha.16-win64.zip
-477f0fcbc767da3d7bf9d98b58cd859d4366cb4bc8cbd94a54158040f588b749  veil-core_0.1.0-alpha.16_aarch64-3.10.ipk
-cfa4b5976673edce9f905260823d2fd27101393f83680ea87a78327c864e883a  veil-core_0.1.0-alpha.16_armv7sf-k3.2.ipk
-f80b1ea6b397c90af6be0829e72b701c843fb55d105466aab8996f52ed9278de  veil-core_0.1.0-alpha.16_mipselsf-k3.4.ipk
-d0fca43b020a218975f723692c3bacef5eda562fdbb222f3538f7118c8dc0480  veil-server-0.1.0-alpha.16-linux-amd64
-426c514002361562bae104fb33ccf88029428e6e3808ea109a0c5072397e5ad9  veil-server-0.1.0-alpha.16-linux-arm64
-a95b9eba3b2826234be00dead5682878ac4ad1bd7d9447d76068aa25143915b5  veil-server-0.1.0-alpha.16-linux-armv7
-c556164694bc351a3f5a6e02c8b0045ec520566af266630492a58b89bd6d8fb9  veil-server-0.1.0-alpha.16-win64.exe
+168a1b12da03396d623b4aba1018f4981925e2731fb2342105e78fa198699758  veil-0.1.0-alpha.17-android.apk
+8063edcb071d4a633a0f7aaf3a5e9dbb76ba4edf3ad839a0736299dad6bc5516  veil-0.1.0-alpha.17-setup.exe
+f9096fb54f946ff09aa71dab27364d2ffdacdc88605b64e8aede5d5409adb519  veil-0.1.0-alpha.17-win64.zip
+d180f361d3a685bfa4af9cde12cdf7447572047c0ece44aa573242a34bcbee96  veil-core_0.1.0-alpha.17_aarch64-3.10.ipk
+8c6d78b385e31854af4deb8170084cad96ee71cd0fb5f593e18aec7cdf497495  veil-core_0.1.0-alpha.17_armv7sf-k3.2.ipk
+b98ab6bbcced1e0e2b16d88b51561c2e14a3beb422b7b18b16d09360eb4a3943  veil-core_0.1.0-alpha.17_mipselsf-k3.4.ipk
+8c5845e64ddcf91f1c2f277763cf6948e32c37c0c77616d124b3a5981f536d4f  veil-server-0.1.0-alpha.17-linux-amd64
+4fc78c6ee54eb7215b577c0abe01e18b8f3b479fc982ea5ca7ccdf1259a41c0c  veil-server-0.1.0-alpha.17-linux-arm64
+3d6c76df20e8b16e7d0c1bf1885d7fd7827f4cb4d5f7ca1cdf646326d8f97c3b  veil-server-0.1.0-alpha.17-linux-armv7
+511ec8fcad40a829799c6b899df4ad498957c51a62440eb22f86504b0e4c347f  veil-server-0.1.0-alpha.17-win64.exe
 ```
+
+## What's new in alpha.17
+
+Windows TUN startup fix, `Link default` DPI stealth reset, UAC elevation button, and anonymous whitelist TURN fallbacks (`VK Teams` & `Telemost`).
+
+- **Windows TUN fix (`controller.dart`)**: stopped sending `system_proxy_take: true` in `tun` mode (`system_proxy applies to proxy mode; TUN captures traffic through the routing table`), fixing TUN startup after proxy-takeover consent or toggle edits.
+- **DPI stealth level `Link default` chip**: added an explicit `Link default` chip in `Settings -> Protocol` so users can reset overrides (`obfs`, `preamble`, `shape`, `rekey`) back to `veil://` link defaults in one tap.
+- **Windows TUN UAC elevation**: added a one-click **Restart as administrator** button in Home error notes and `Settings -> Capture` (`ShellExecuteExW` `runas` relaunch).
+- **Whitelist TURN fallbacks (`core/vk/teams.go`, `core/telemost`)**: added anonymous **VK Teams** guest TURN (`vkteams`, automatic fallback whenever existing `veil://` links hit VK `960`/`9005` without a signed-in VK account), **Yandex Telemost** (`core/telemost`), and **VK account sign-in** (`Settings -> VK account`, `veil-core vk`, Keenetic `VK_COOKIES`).
 
 ## What's new in alpha.16
 
