@@ -2,7 +2,7 @@
 
 Public release and installer mirror for **Veil** (source code lives in a separate private repository).
 
-- **Latest release (v0.1.0-alpha.17)**: https://github.com/imsudoer/veil-releases/releases/tag/v0.1.0-alpha.17
+- **Latest release (v0.1.0-alpha.18)**: https://github.com/imsudoer/veil-releases/releases/tag/v0.1.0-alpha.18
 - **All releases**: https://github.com/imsudoer/veil-releases/releases
 
 ## Current Versions
@@ -10,31 +10,31 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 | Platform | Version | Guide | Translation |
 | --- | --- | --- | --- |
 | Windows | `0.1.0-alpha.17` | [WINDOWS.md](WINDOWS.md) | [RU](WINDOWS.ru.md) |
-| Android | `0.1.0-alpha.17` (code `20`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
+| Android | `0.1.0-alpha.18` (code `21`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
 | Keenetic / Entware | `0.1.0-alpha.17` | [ENTWARE.md](ENTWARE.md) | [RU](ENTWARE.ru.md) |
 | Server | `0.1.0-alpha.17` | — | — |
 
-## Release Assets (`v0.1.0-alpha.17`)
+## Release Assets (`v0.1.0-alpha.18`)
 
 | File | Size |
 | --- | --- |
-| [`veil-0.1.0-alpha.17-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-0.1.0-alpha.17-android.apk) | 112 MB |
-| [`veil-0.1.0-alpha.17-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-0.1.0-alpha.17-setup.exe) | 24 MB |
-| [`veil-0.1.0-alpha.17-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-0.1.0-alpha.17-win64.zip) | 23.5 MB |
-| [`veil-core_0.1.0-alpha.17_aarch64-3.10.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-core_0.1.0-alpha.17_aarch64-3.10.ipk) | 5.1 MB |
-| [`veil-core_0.1.0-alpha.17_armv7sf-k3.2.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-core_0.1.0-alpha.17_armv7sf-k3.2.ipk) | 5.4 MB |
-| [`veil-core_0.1.0-alpha.17_mipselsf-k3.4.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-core_0.1.0-alpha.17_mipselsf-k3.4.ipk) | 5.2 MB |
-| [`veil-server-0.1.0-alpha.17-linux-amd64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-server-0.1.0-alpha.17-linux-amd64) | 19.4 MB |
-| [`veil-server-0.1.0-alpha.17-linux-arm64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-server-0.1.0-alpha.17-linux-arm64) | 17 MB |
-| [`veil-server-0.1.0-alpha.17-linux-armv7`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-server-0.1.0-alpha.17-linux-armv7) | 17.3 MB |
-| [`veil-server-0.1.0-alpha.17-win64.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.17/veil-server-0.1.0-alpha.17-win64.exe) | 19.7 MB |
+| [`veil-0.1.0-alpha.17-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.18/veil-0.1.0-alpha.17-setup.exe) | 24 MB |
+| [`veil-0.1.0-alpha.17-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.18/veil-0.1.0-alpha.17-win64.zip) | 23.5 MB |
+| [`veil-0.1.0-alpha.18-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.18/veil-0.1.0-alpha.18-android.apk) | 112 MB |
+| [`veil-core_0.1.0-alpha.17_aarch64-3.10.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.18/veil-core_0.1.0-alpha.17_aarch64-3.10.ipk) | 5.1 MB |
+| [`veil-core_0.1.0-alpha.17_armv7sf-k3.2.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.18/veil-core_0.1.0-alpha.17_armv7sf-k3.2.ipk) | 5.4 MB |
+| [`veil-core_0.1.0-alpha.17_mipselsf-k3.4.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.18/veil-core_0.1.0-alpha.17_mipselsf-k3.4.ipk) | 5.2 MB |
+| [`veil-server-0.1.0-alpha.17-linux-amd64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.18/veil-server-0.1.0-alpha.17-linux-amd64) | 19.4 MB |
+| [`veil-server-0.1.0-alpha.17-linux-arm64`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.18/veil-server-0.1.0-alpha.17-linux-arm64) | 17 MB |
+| [`veil-server-0.1.0-alpha.17-linux-armv7`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.18/veil-server-0.1.0-alpha.17-linux-armv7) | 17.3 MB |
+| [`veil-server-0.1.0-alpha.17-win64.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.18/veil-server-0.1.0-alpha.17-win64.exe) | 19.7 MB |
 
 ## SHA256SUMS
 
 ```text
-168a1b12da03396d623b4aba1018f4981925e2731fb2342105e78fa198699758  veil-0.1.0-alpha.17-android.apk
 8063edcb071d4a633a0f7aaf3a5e9dbb76ba4edf3ad839a0736299dad6bc5516  veil-0.1.0-alpha.17-setup.exe
 f9096fb54f946ff09aa71dab27364d2ffdacdc88605b64e8aede5d5409adb519  veil-0.1.0-alpha.17-win64.zip
+4cf477d48a9732439402ad803c6d14ceb53f6a0dd25983faa972fb75f08fef46  veil-0.1.0-alpha.18-android.apk
 d180f361d3a685bfa4af9cde12cdf7447572047c0ece44aa573242a34bcbee96  veil-core_0.1.0-alpha.17_aarch64-3.10.ipk
 8c6d78b385e31854af4deb8170084cad96ee71cd0fb5f593e18aec7cdf497495  veil-core_0.1.0-alpha.17_armv7sf-k3.2.ipk
 b98ab6bbcced1e0e2b16d88b51561c2e14a3beb422b7b18b16d09360eb4a3943  veil-core_0.1.0-alpha.17_mipselsf-k3.4.ipk
@@ -43,6 +43,12 @@ b98ab6bbcced1e0e2b16d88b51561c2e14a3beb422b7b18b16d09360eb4a3943  veil-core_0.1.
 3d6c76df20e8b16e7d0c1bf1885d7fd7827f4cb4d5f7ca1cdf646326d8f97c3b  veil-server-0.1.0-alpha.17-linux-armv7
 511ec8fcad40a829799c6b899df4ad498957c51a62440eb22f86504b0e4c347f  veil-server-0.1.0-alpha.17-win64.exe
 ```
+
+## What's new in alpha.18
+
+Android fix for metered network reporting on Wi-Fi (Android only; Windows, Entware & Server remain at `alpha.17`).
+
+- **Android unmetered VPN (`VeilVpnService.kt`)**: call `VpnService.Builder.setMetered(false)` on Android 10+ (API 29+) so Android inherits meteredness from the active Wi-Fi/cellular network instead of marking the VPN as metered (fixes Telegram media auto-download and YouTube Music "Waiting for Wi-Fi...").
 
 ## What's new in alpha.17
 
