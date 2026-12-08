@@ -3,7 +3,7 @@
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function lang() {
-    return (window.VeilSite && window.VeilSite.getLang()) || "ru";
+    return (window.VeilSite && window.VeilSite.getLang()) || "en";
   }
 
   // 1. Header scroll-progress bar

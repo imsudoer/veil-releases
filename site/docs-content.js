@@ -846,7 +846,7 @@ veil-server user revoke -dir /etc/veil -name alice</code></pre>
   let lastTriggerEl = null;
 
   function lang() {
-    return (window.VeilSite && window.VeilSite.getLang()) || "ru";
+    return (window.VeilSite && window.VeilSite.getLang()) || "en";
   }
 
   function renderArticle(id) {

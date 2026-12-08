@@ -63,6 +63,7 @@
       "dl.sub.and": "Инструкция установки",
       "dl.sub.ent": "Как узнать архитектуру",
       "dl.sub.srv": "Инструкция",
+      "dl.recTag": "Рекомендуется",
       "dl.err.fallback": "Не удалось обновить список — показан последний известный выпуск.",
       "dl.err.retry": "Повторить",
       "qs.title": "От ключа до подключения",
@@ -155,6 +156,7 @@
       "dl.sub.and": "Install guide",
       "dl.sub.ent": "Check architecture",
       "dl.sub.srv": "Server guide",
+      "dl.recTag": "Recommended",
       "dl.err.fallback": "Could not refresh releases — showing the last known release.",
       "dl.err.retry": "Retry",
       "qs.title": "From key to connection",
@@ -195,8 +197,7 @@
   function detectInitialLang() {
     const saved = localStorage.getItem("veil_lang");
     if (saved === "ru" || saved === "en") return saved;
-    const nav = (navigator.language || "ru").toLowerCase();
-    return nav.startsWith("en") ? "en" : "ru";
+    return "en";
   }
 
   function t(key) {
@@ -267,26 +268,40 @@
     };
   }
 
+  function detectRecommendedBuildId() {
+    const ua = navigator.userAgent || "";
+    const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    const hint = `${ua} ${plat}`;
+    if (/Android/i.test(hint)) return "android";
+    if (/Windows/i.test(hint)) return "windows-setup";
+    if (/Linux/i.test(hint)) {
+      if (/aarch64|arm64/i.test(hint)) return "server-linux-arm64";
+      if (/armv7/i.test(hint)) return "server-linux-armv7";
+      return "server-linux-amd64";
+    }
+    return null;
+  }
+
   function classifyAssets(assets) {
     const rows = [];
     const pick = (re) => assets.find((a) => re.test(a.name));
     const srvLabel = currentLang === "ru" ? "Сервер" : "Server";
 
-    const add = (plat, subLink, subKey, asset, arch, actKey) => {
+    const add = (id, plat, subLink, subKey, asset, arch, actKey) => {
       if (!asset) return;
-      rows.push({ plat, subLink, subKey, asset, arch, actKey });
+      rows.push({ id, plat, subLink, subKey, asset, arch, actKey });
     };
 
-    add("Windows", null, null, pick(/-setup\.exe$/i), "x64 installer", "dl.act.download");
-    add("Windows (portable)", null, null, pick(/-win64\.zip$/i), "x64 zip", "dl.act.download");
-    add("Android", "docs.html#android", "dl.sub.and", pick(/-android\.apk$/i), "arm64", "dl.act.apk");
-    add("Entware / Keenetic", "docs.html#entware", "dl.sub.ent", pick(/mipselsf.*\.ipk$/i), "mipselsf-k3.4", "dl.act.ipk");
-    add("Entware / Keenetic", null, null, pick(/aarch64.*\.ipk$/i), "aarch64-3.10", "dl.act.ipk");
-    add("Entware / Keenetic", null, null, pick(/armv7sf.*\.ipk$/i), "armv7sf-k3.2", "dl.act.ipk");
-    add(`${srvLabel} (Linux)`, "docs.html#server", "dl.sub.srv", pick(/veil-server-.*-linux-amd64$/i), "linux/amd64", "dl.act.download");
-    add(`${srvLabel} (Linux)`, null, null, pick(/veil-server-.*-linux-arm64$/i), "linux/arm64", "dl.act.download");
-    add(`${srvLabel} (Linux)`, null, null, pick(/veil-server-.*-linux-armv7$/i), "linux/armv7", "dl.act.download");
-    add(`${srvLabel} (Windows)`, "docs.html#server", "dl.sub.srv", pick(/veil-server-.*-win64\.exe$/i), "windows/x64", "dl.act.download");
+    add("windows-setup", "Windows", null, null, pick(/-setup\.exe$/i), "x64 installer", "dl.act.download");
+    add("windows-zip", "Windows (portable)", null, null, pick(/-win64\.zip$/i), "x64 zip", "dl.act.download");
+    add("android", "Android", "docs.html#android", "dl.sub.and", pick(/-android\.apk$/i), "arm64", "dl.act.apk");
+    add("entware-mips", "Entware / Keenetic", "docs.html#entware", "dl.sub.ent", pick(/mipselsf.*\.ipk$/i), "mipselsf-k3.4", "dl.act.ipk");
+    add("entware-arm64", "Entware / Keenetic", null, null, pick(/aarch64.*\.ipk$/i), "aarch64-3.10", "dl.act.ipk");
+    add("entware-armv7", "Entware / Keenetic", null, null, pick(/armv7sf.*\.ipk$/i), "armv7sf-k3.2", "dl.act.ipk");
+    add("server-linux-amd64", `${srvLabel} (Linux)`, "docs.html#server", "dl.sub.srv", pick(/veil-server-.*-linux-amd64$/i), "linux/amd64", "dl.act.download");
+    add("server-linux-arm64", `${srvLabel} (Linux)`, null, null, pick(/veil-server-.*-linux-arm64$/i), "linux/arm64", "dl.act.download");
+    add("server-linux-armv7", `${srvLabel} (Linux)`, null, null, pick(/veil-server-.*-linux-armv7$/i), "linux/armv7", "dl.act.download");
+    add("server-win", `${srvLabel} (Windows)`, "docs.html#server", "dl.sub.srv", pick(/veil-server-.*-win64\.exe$/i), "windows/x64", "dl.act.download");
     return rows;
   }
 
@@ -318,15 +333,26 @@
       return;
     }
 
+    const recId = detectRecommendedBuildId();
+    if (recId) {
+      const recIdx = rows.findIndex((r) => r.id === recId);
+      if (recIdx > 0) {
+        const [recRow] = rows.splice(recIdx, 1);
+        rows.unshift(recRow);
+      }
+    }
+
     tbody.innerHTML = rows.map((r) => {
+      const isRec = recId && r.id === recId;
+      const badge = isRec ? `<span class="dl-rec-tag">${t("dl.recTag")}</span>` : "";
       const sub = r.subLink ? `<a class="dl-plat-sub text-link" href="${r.subLink}">${t(r.subKey)}</a>` : "";
       return `
-        <tr>
-          <td class="dl-plat">${r.plat}${sub}</td>
+        <tr${isRec ? ' class="dl-rec"' : ""}>
+          <td class="dl-plat">${r.plat}${badge}${sub}</td>
           <td class="dl-file">${r.asset.name}</td>
           <td class="dl-arch">${r.arch}</td>
           <td class="dl-size">${formatBytes(r.asset.size)}</td>
-          <td class="dl-action"><a class="dl-link" href="${r.asset.url}" target="_blank" rel="noopener">${t(r.actKey)}</a></td>
+          <td class="dl-action"><a class="dl-link${isRec ? " rec" : ""}" href="${r.asset.url}" target="_blank" rel="noopener">${t(r.actKey)}</a></td>
         </tr>
       `;
     }).join("");

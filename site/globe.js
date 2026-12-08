@@ -206,7 +206,7 @@
   let baseRotXOnDrag = 0;
 
   function lang() {
-    return (window.VeilSite && window.VeilSite.getLang()) || "ru";
+    return (window.VeilSite && window.VeilSite.getLang()) || "en";
   }
 
   function renderPinCard(el, node, isEntry) {

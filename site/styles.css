@@ -1293,11 +1293,49 @@ body[data-page="docs"] .site-header {
   border-radius: var(--r-btn);
   font-weight: 600;
   color: var(--accent);
+  transition: background-color 150ms var(--ease-ui), color 150ms var(--ease-ui), transform 150ms var(--ease-ui);
 }
 
 .dl-link:hover {
   background: var(--hover);
   color: var(--accent-hover);
+}
+
+.dl-table tbody tr.dl-rec {
+  background: rgb(89 211 194 / 5%);
+  border-left: 2px solid var(--accent);
+}
+
+.dl-table tbody tr.dl-rec:hover {
+  background: rgb(89 211 194 / 8%);
+}
+
+.dl-rec-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent);
+  background: rgb(89 211 194 / 12%);
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.dl-link.rec {
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0 14px;
+  min-height: 36px;
+}
+
+.dl-link.rec:hover {
+  background: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+.dl-link.rec:active {
+  background: var(--accent-active);
 }
 
 .dl-status-msg {
