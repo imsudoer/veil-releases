@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veil | Документация</title>
+  <meta name="description" content="Документация Veil: установка клиентов Windows, Android и Entware, ключи, маршрутизация, свой сервер и проверка SHA256.">
+  <link rel="icon" type="image/png" href="assets/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="docs">
+  <header class="site-header scrolled" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Veil">
+        <svg class="brand-wordmark" viewBox="0 0 78 26" fill="none" aria-hidden="true">
+          <path d="M2.2 3.8 L11 22.2 L19.8 3.8" stroke="#E7EDEE" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M29 3.8 V22.2 M29 3.8 H44 M29 13 H40.5 M29 22.2 H44" stroke="#E7EDEE" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M53 5.4 V20.6" stroke="#59D3C2" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M62 3.8 V22.2 H75.5" stroke="#E7EDEE" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <img class="brand-icon-mobile" src="assets/icon-512.png" alt="Veil" width="28" height="28">
+      </a>
+
+      <div class="header-right">
+        <nav class="nav-links" id="nav-links" aria-label="Primary">
+          <a href="index.html#features" data-i18n="nav.features">Возможности</a>
+          <a href="index.html#downloads" data-i18n="nav.downloads">Загрузки</a>
+          <a href="docs.html" aria-current="page" data-i18n="nav.docs">Документация</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" type="button" data-lang="ru">RU</button>
+          <span aria-hidden="true">/</span>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="8" x2="20" y2="8"/>
+            <line x1="4" y1="16" x2="20" y2="16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="docs-shell">
+      <!-- Mobile controls (< 900px) -->
+      <div class="docs-mobile-bar">
+        <button class="btn btn-secondary" id="docs-sections-btn" type="button" aria-expanded="false" data-i18n="docs.sectionsBtn">Разделы</button>
+        <button class="btn btn-secondary" id="docs-search-mobile" type="button" data-i18n="docs.searchBtn">Поиск по документации</button>
+      </div>
+
+      <!-- Left Navigation (232px) -->
+      <aside class="docs-left" id="docs-left" aria-label="Documentation navigation">
+        <button class="search-trigger" id="docs-search-btn" type="button">
+          <span data-i18n="docs.searchBtn">Поиск по документации</span>
+          <span class="search-kbd">Ctrl K</span>
+        </button>
+
+        <div class="docs-nav-group">
+          <div class="docs-nav-heading" data-i18n="docs.g.start">Старт</div>
+          <button class="docs-nav-link" type="button" data-doc="getting-started" data-i18n="docs.n.getting-started">Начало работы</button>
+        </div>
+
+        <div class="docs-nav-group">
+          <div class="docs-nav-heading" data-i18n="docs.g.clients">Клиенты</div>
+          <button class="docs-nav-link" type="button" data-doc="windows" data-i18n="docs.n.windows">Windows</button>
+          <button class="docs-nav-link" type="button" data-doc="android" data-i18n="docs.n.android">Android</button>
+          <button class="docs-nav-link" type="button" data-doc="entware" data-i18n="docs.n.entware">Entware / Keenetic</button>
+        </div>
+
+        <div class="docs-nav-group">
+          <div class="docs-nav-heading" data-i18n="docs.g.config">Настройка</div>
+          <button class="docs-nav-link" type="button" data-doc="keys" data-i18n="docs.n.keys">Ключи, QR и подписки</button>
+          <button class="docs-nav-link" type="button" data-doc="routing" data-i18n="docs.n.routing">Маршрутизация</button>
+          <button class="docs-nav-link" type="button" data-doc="capture" data-i18n="docs.n.capture">System Proxy и TUN</button>
+        </div>
+
+        <div class="docs-nav-group">
+          <div class="docs-nav-heading" data-i18n="docs.g.ops">Эксплуатация</div>
+          <button class="docs-nav-link" type="button" data-doc="server" data-i18n="docs.n.server">Свой сервер</button>
+          <button class="docs-nav-link" type="button" data-doc="updates" data-i18n="docs.n.updates">Обновление и SHA256</button>
+          <button class="docs-nav-link" type="button" data-doc="troubleshooting" data-i18n="docs.n.troubleshooting">Устранение неполадок</button>
+        </div>
+      </aside>
+
+      <!-- Center Article (minmax(0, 72ch)) -->
+      <article class="docs-article" id="docs-article"></article>
+
+      <!-- Right On-This-Page TOC (192px) -->
+      <aside class="docs-right" aria-label="On this page">
+        <div class="toc-title" data-i18n="docs.tocTitle">На этой странице</div>
+        <ul class="toc-list" id="toc-list"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Native Search <dialog> -->
+  <dialog class="search-dialog" id="search-dialog" aria-label="Search documentation">
+    <div class="search-dialog-head">
+      <input class="search-input" id="search-input" type="search" autocomplete="off" placeholder="Поиск по документации…">
+      <button class="ctrl-btn" id="search-close" type="button">Esc</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="index.html" aria-label="Veil">
+        <svg class="brand-wordmark" style="display:block;height:18px" viewBox="0 0 78 26" fill="none" aria-hidden="true">
+          <path d="M2.2 3.8 L11 22.2 L19.8 3.8" stroke="#E7EDEE" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M29 3.8 V22.2 M29 3.8 H44 M29 13 H40.5 M29 22.2 H44" stroke="#E7EDEE" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M53 5.4 V20.6" stroke="#59D3C2" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M62 3.8 V22.2 H75.5" stroke="#E7EDEE" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+
+      <div class="footer-groups">
+        <div class="footer-group">
+          <a href="index.html#downloads" data-i18n="nav.downloads">Загрузки</a>
+          <a href="docs.html" data-i18n="nav.docs">Документация</a>
+        </div>
+        <div class="footer-group">
+          <a href="https://github.com/imsudoer/veil-releases" target="_blank" rel="noopener" data-i18n="footer.repo">Репозиторий релизов</a>
+          <a href="docs.html#updates" data-i18n="footer.sums">Контрольные суммы</a>
+          <span class="lang-switch">
+            <button class="lang-btn active" type="button" data-lang="ru">RU</button>
+            <span aria-hidden="true">·</span>
+            <button class="lang-btn" type="button" data-lang="en">EN</button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="docs-content.js"></script>
+</body>
+</html>
