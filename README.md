@@ -10,7 +10,7 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 | Platform | Version | Guide | Translation |
 | --- | --- | --- | --- |
 | Windows | `0.1.0-alpha.19` | [WINDOWS.md](WINDOWS.md) | [RU](WINDOWS.ru.md) |
-| Android | `0.1.0-alpha.19` (code `22`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
+| Android | `0.1.0-alpha.19` (code `23`) | [ANDROID.md](ANDROID.md) | [RU](ANDROID.ru.md) |
 | Keenetic / Entware | `0.1.0-alpha.19` | [ENTWARE.md](ENTWARE.md) | [RU](ENTWARE.ru.md) |
 | Server | `0.1.0-alpha.19` | — | — |
 
@@ -18,9 +18,9 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 
 | File | Size |
 | --- | --- |
-| [`veil-0.1.0-alpha.19-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.19/veil-0.1.0-alpha.19-android.apk) | 112 MB |
-| [`veil-0.1.0-alpha.19-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.19/veil-0.1.0-alpha.19-setup.exe) | 24 MB |
-| [`veil-0.1.0-alpha.19-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.19/veil-0.1.0-alpha.19-win64.zip) | 23.5 MB |
+| [`veil-0.1.0-alpha.19-android.apk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.19/veil-0.1.0-alpha.19-android.apk) | 112.1 MB |
+| [`veil-0.1.0-alpha.19-setup.exe`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.19/veil-0.1.0-alpha.19-setup.exe) | 24.1 MB |
+| [`veil-0.1.0-alpha.19-win64.zip`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.19/veil-0.1.0-alpha.19-win64.zip) | 23.6 MB |
 | [`veil-core_0.1.0-alpha.19_aarch64-3.10.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.19/veil-core_0.1.0-alpha.19_aarch64-3.10.ipk) | 5.1 MB |
 | [`veil-core_0.1.0-alpha.19_armv7sf-k3.2.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.19/veil-core_0.1.0-alpha.19_armv7sf-k3.2.ipk) | 5.4 MB |
 | [`veil-core_0.1.0-alpha.19_mipselsf-k3.4.ipk`](https://github.com/imsudoer/veil-releases/releases/download/v0.1.0-alpha.19/veil-core_0.1.0-alpha.19_mipselsf-k3.4.ipk) | 5.2 MB |
@@ -32,9 +32,9 @@ Public release and installer mirror for **Veil** (source code lives in a separat
 ## SHA256SUMS
 
 ```text
-0c4d47965f09e9bf0d5f51a63b5028e0944783b40406767e7a66bde92f18260a  veil-0.1.0-alpha.19-android.apk
-8e75954e6786c937c488abf08d38e12d4a067ff4f71efd886de5bf1c1f8fcb8e  veil-0.1.0-alpha.19-setup.exe
-f85fc5b12e01a29da54725746671f2c77161b376b3ad544b756d7d3c347c398b  veil-0.1.0-alpha.19-win64.zip
+154540683d2d0e2668a5970817cd47dce3e01f797ad980b9e19fb0943b231f39  veil-0.1.0-alpha.19-android.apk
+55aeb35da6fcbbe137164c637d9df23a7f763930d331dded1a1820ba2daef77a  veil-0.1.0-alpha.19-setup.exe
+e9346ee1d4ed2e6f62221eec74792054e916f2208e7b768b7b98ac695a11f50b  veil-0.1.0-alpha.19-win64.zip
 ae64dcb773f37291239450bc811ad295e2eecb05b54c141a777f4edfb7b24e4b  veil-core_0.1.0-alpha.19_aarch64-3.10.ipk
 6c3db0f194ec397671bfe5ce06c4e962ed31b4de79b6a457fd522010a208d5e8  veil-core_0.1.0-alpha.19_armv7sf-k3.2.ipk
 17142c38ea827ad8162a3b18972e11d38f354ff7ebb77b5055a2dbf62582b451  veil-core_0.1.0-alpha.19_mipselsf-k3.4.ipk
@@ -49,6 +49,8 @@ ae64dcb773f37291239450bc811ad295e2eecb05b54c141a777f4edfb7b24e4b  veil-core_0.1.
 - **Dynamic server TURN advertisement (`TypeTransports` + `turn-adverts.json`)**: `veil-server` now announces whether TURN relay is actually enabled on the server after the handshake, and the client caches these advertisements per server (`turn-adverts.json`) so unconfigured servers stop advertising a broken `turn` path while live TURN servers become usable automatically.
 - **Tolerant multi-transport `-only` pinning**: selecting multiple transports in Settings now uses the subset that is actually configured/available on the profile instead of failing startup whenever a server lacks one of the checked paths (e.g., `turn` when no TURN endpoint is configured).
 - **Compact link v3 (`h2` / `quic`) decoding & transport hints**: Flutter UI decodes compact `0x03` links including HTTP/2 (`h2`) and QUIC (`quic`) transport paths, and the Transport Picker shows availability hints per profile.
+- **Desktop autostart & minimized tray launch**: Windows settings now offer **Start with Windows** (first in the startup group, registered to launch early at sign-in) and **Start minimized to tray** (opens directly into the notification area when the tray icon is enabled).
+- **Formatted updater changelog & build-aware update checks**: the update dialog now renders Markdown release notes natively and distinguishes rebuilds of the same version via their embedded build stamp (`buildinfo.Build`).
 
 ## What's new in alpha.18
 
